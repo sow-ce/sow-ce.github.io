@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-JldlEZMSuXSMigt90BNI+2y+0APZUu752eDGPSsmiF0='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-c4tM7suLfF+byB+17+I/k4R+X7jq65GsEZQwKwtIm8E='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Captain cards - SoW:CE</title>
@@ -312,48 +312,122 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 .binder-note{color:var(--faint);font-size:13.5px;text-align:center;max-width:62ch;margin:0 auto}
 .binder-again{border:0;padding:0;background:none;color:var(--accent-hi);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-/* THE CARD (sow_ui_card_view.hpp): perspective on the holder, the body turns, two faces back to back */
-.card3d{position:relative;z-index:1;width:min(100%,440px);aspect-ratio:750/1050;perspective:1300px;cursor:pointer;touch-action:manipulation;outline:none}
+/* THE CARD (sow_ui_card_view.hpp + sow_ui_card_holder.hpp): physical 3D slab, shadow-box art recess,
+   lifted embossed LV medallion, chiseled bevels, cursor specular/holo grain, live motes & acrylic holders */
+.card3d{position:relative;z-index:1;width:min(100%,420px);aspect-ratio:750/1050;perspective:1250px;cursor:pointer;touch-action:manipulation;outline:none;transition:margin .22s ease,width .22s ease}
+.card3d.c3d-top{margin:24px 0 26px;width:min(94%,404px)}
+.card3d.c3d-case{margin:92px 0 32px;width:min(92%,396px)}
 .card-body{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .card3d:focus-visible .card-body{outline:2px solid var(--accent-hi);outline-offset:8px;border-radius:4.533%/3.238%}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4.533%/3.238%}
+.c3d-aura{position:absolute;inset:1% 2%;border-radius:5%;background:var(--accent,#b8bec6);opacity:.22;filter:blur(30px);pointer-events:none;transition:opacity .2s ease}
+.c3d-edges{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.c3d-edge{position:absolute;inset:0;border-radius:4.533%/3.238%;background:linear-gradient(155deg,var(--band-hi,#ced2d8),var(--band-mid,#8c9299) 46%,var(--band-lo,#3e4248));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4.533%/3.238%;transform-style:preserve-3d}
+.face.front{transform:translateZ(1px)}
 .face img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
-.frame{position:absolute;inset:0;width:100%;height:100%;
+.frame{position:absolute;inset:0;width:100%;height:100%;border-radius:4.533%/3.238%;
   /* the frame with its art window cut out: the picture behind is seen through it */
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,5.333% 12.19%,94.667% 12.19%,94.667% 82.667%,5.333% 82.667%,5.333% 12.19%)}
-.art-window{position:absolute;left:5.333%;top:12.19%;width:89.333%;height:70.476%;overflow:hidden;background:#000}
-.art{position:absolute;width:111.94%;left:-5.97%;top:-17.297%;transform-origin:50% 47.43%;transform:translate(var(--px,0%),var(--py,0%)) scale(1.05)}
-/* Glare and finish (DrawCard3D): plain alpha blending, the game's alphas. A finish REPLACES the white glare. The band
-   sits at --g along the card's diagonal and follows the tilt; base = the alpha everywhere, band = the extra at the band. */
-.sheen,.glare{position:absolute;inset:0;border-radius:4.533%/3.238%;pointer-events:none}
-.glare{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 20%),rgba(255,255,255,.13) var(--g,50%),transparent calc(var(--g,50%) + 20%))}
+.art-window{position:absolute;left:5.333%;top:12.19%;width:89.333%;height:70.476%;overflow:hidden;background:#050508}
+.art{position:absolute;width:111.94%;left:-5.97%;top:-17.297%;transform-origin:50% 47.43%;transform:translate(var(--px,0%),var(--py,0%)) scale(1.09);filter:contrast(1.06) saturate(1.05)}
+.c3d-bounce{position:absolute;inset:0;pointer-events:none;background:radial-gradient(88% 40% at 50% 100%,var(--c3d-glow,rgba(184,190,198,.2)),transparent 74%)}
+.c3d-motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c3d-sbox{position:absolute;left:5.333%;top:12.19%;width:89.333%;height:70.476%;pointer-events:none;
+  box-shadow:inset 0 12px 18px rgba(0,0,0,.72),inset 0 -10px 15px rgba(0,0,0,.62),inset 10px 0 14px rgba(0,0,0,.64),inset -10px 0 14px rgba(0,0,0,.64)}
+.c3d-swall{position:absolute;pointer-events:none}
+.c3d-sw-t{left:0;right:0;top:0;height:9px;background:linear-gradient(180deg,rgba(10,8,16,.92),rgba(28,22,38,.32) 72%,transparent)}
+.c3d-sw-b{left:0;right:0;bottom:0;height:9px;background:linear-gradient(0deg,color-mix(in srgb,var(--band-hi,#fff) 34%,transparent),color-mix(in srgb,var(--accent,#fff) 12%,transparent) 58%,transparent)}
+.c3d-sw-l{top:0;bottom:0;left:0;width:9px;background:linear-gradient(90deg,rgba(10,8,16,.9),rgba(26,20,36,.32) 70%,transparent)}
+.c3d-sw-r{top:0;bottom:0;right:0;width:9px;background:linear-gradient(270deg,color-mix(in srgb,var(--band-hi,#fff) 30%,transparent),color-mix(in srgb,var(--accent,#fff) 10%,transparent) 60%,transparent)}
+/* Chiseled metallic bevel overlays (non-destructive highlights & undercuts over the PNG) */
+.c3d-bevel{position:absolute;inset:0;border-radius:4.533%/3.238%;pointer-events:none}
+.c3d-b-outer{position:absolute;inset:0;border-radius:4.533%/3.238%;box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.46),inset -2px -2px 2px rgba(0,0,0,.7)}
+.c3d-b-panel{position:absolute;left:2.133%;top:1.524%;right:2.133%;bottom:1.524%;border-radius:3.2%/2.286%;box-shadow:0 0 0 1px rgba(0,0,0,.68),inset 1px 1px 0 rgba(255,255,255,.2),inset -1px -1px 0 rgba(0,0,0,.6)}
+.c3d-b-head{position:absolute;left:3.733%;top:2.476%;right:3.733%;height:8.762%;border-radius:1.867%/1.333%;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.5)}
+.c3d-b-art{position:absolute;left:5.067%;top:12.0%;width:89.867%;height:70.857%;box-shadow:0 0 0 1.5px var(--accent,#b8bec6),0 0 12px var(--c3d-glow,rgba(184,190,198,.26)),inset 1.5px 1.5px 2px rgba(0,0,0,.85),inset -1px -1px 1px rgba(255,255,255,.28)}
+.c3d-b-stats{position:absolute;left:4.2%;right:4.2%;top:83.6%;bottom:2.4%;border-radius:1.4%/1%;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(0,0,0,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.68)}
+/* Lifted embossed LV coin medallion (exact 750x1050 circle: cx 676, cy 72, r 40; corner skulls stay clean on frame) */
+.c3d-lv-wrap{position:absolute;inset:0;pointer-events:none;transform:translateZ(12px);-webkit-backface-visibility:hidden;backface-visibility:hidden;filter:drop-shadow(var(--fsx,0px) var(--fsy,5px) 6px rgba(0,0,0,.86))}
+.c3d-lv-img{position:absolute;inset:0;width:100%;height:100%;clip-path:ellipse(5.333% 3.81% at 90.133% 6.857%)}
+.c3d-lv-ring{position:absolute;left:84.8%;top:3.048%;width:10.667%;height:7.619%;border-radius:50%;pointer-events:none;transform:translateZ(13px);-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:inset 1.5px 1.5px 2px rgba(255,255,255,.52),inset -2px -2px 3px rgba(0,0,0,.78),0 0 8px var(--c3d-glow,rgba(184,190,198,.3));
+  background:linear-gradient(135deg,rgba(255,255,255,.24) 0%,transparent 45%,rgba(0,0,0,.26) 100%)}
+/* Glare, finishes & upgraded cursor specular / holo micro-grain / moving metallic rim catchlight */
+.sheen,.glare,.c3d-fx{position:absolute;inset:0;border-radius:4.533%/3.238%;pointer-events:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sheen,.glare{transform:translateZ(14px)}
+.c3d-fx{transform:translateZ(15px);overflow:hidden}
+.c3d-spot{position:absolute;inset:0;mix-blend-mode:color-dodge;background:radial-gradient(circle at var(--mx,50%) var(--my,38%),rgba(255,255,255,.32) 0%,var(--c3d-glow,rgba(184,190,198,.14)) 24%,transparent 62%)}
+.c3d-grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.28;
+  background-image:repeating-linear-gradient(122deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.18) 1px,rgba(0,0,0,.09) 2px,rgba(255,255,255,0) 4px);
+  -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.24) 55%,transparent 85%);
+  mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.24) 55%,transparent 85%)}
+.card3d:not([data-finish="0"]) .c3d-grain{opacity:.44}
+.c3d-rim{position:absolute;inset:0;border-radius:4.533%/3.238%;mix-blend-mode:screen;
+  background:linear-gradient(var(--rim-ang,128deg),rgba(255,255,255,.52) 0%,transparent 18%,transparent 82%,var(--c3d-glow,rgba(184,190,198,.4)) 100%);
+  clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,3.1% 2.2%,96.9% 2.2%,96.9% 97.8%,3.1% 97.8%,3.1% 2.2%)}
+.glare{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 20%),rgba(255,255,255,.12) var(--g,50%),transparent calc(var(--g,50%) + 20%))}
 .card3d:not([data-finish="0"]) .glare{display:none}
 .sheen-band{-webkit-mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),#000 var(--g,50%),transparent calc(var(--g,50%) + 18%));
   mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),#000 var(--g,50%),transparent calc(var(--g,50%) + 18%))}
 /* Foil: a rainbow (saturation .55) at .08, .38 at the band; its hues turn with the tilt */
-.card3d[data-finish="1"] .sheen{background:linear-gradient(128deg,#ff7373,#ffd773,#a3ff73,#73f1ff,#7385ff,#e373ff,#ff7373);filter:hue-rotate(var(--h,0deg))}
-.card3d[data-finish="1"] .sheen-base{opacity:.08}
-.card3d[data-finish="1"] .sheen-band{opacity:.30}
-/* Gold: warm, strongest on the frame (.12 + .34 at the band); the art keeps its colours (.03 + .14) */
-.card3d[data-finish="2"] .sheen{-webkit-mask-image:none;mask-image:none}
-.card3d[data-finish="2"] .sheen-base{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),rgba(255,214,130,.34) var(--g,50%),transparent calc(var(--g,50%) + 18%)),rgba(255,214,130,.12);
+.card3d[data-finish="1"] .sheen{background:linear-gradient(128deg,#ff7373,#ffd773,#a3ff73,#73f1ff,#7385ff,#e373ff,#ff7373);filter:hue-rotate(var(--h,0deg));mix-blend-mode:color-dodge}
+.card3d[data-finish="1"] .sheen-base{opacity:.09}
+.card3d[data-finish="1"] .sheen-band{opacity:.38}
+/* Gold: warm, strongest on the frame (.12 + .36 at the band); the art keeps its colours (.03 + .14) */
+.card3d[data-finish="2"] .sheen{-webkit-mask-image:none;mask-image:none;mix-blend-mode:screen}
+.card3d[data-finish="2"] .sheen-base{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),rgba(255,214,130,.36) var(--g,50%),transparent calc(var(--g,50%) + 18%)),rgba(255,214,130,.10);
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,5.333% 12.19%,94.667% 12.19%,94.667% 82.667%,5.333% 82.667%,5.333% 12.19%)}
-.card3d[data-finish="2"] .sheen-band{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),rgba(255,214,130,.14) var(--g,50%),transparent calc(var(--g,50%) + 18%)),rgba(255,214,130,.03);
+.card3d[data-finish="2"] .sheen-band{background:linear-gradient(128deg,transparent calc(var(--g,50%) - 18%),rgba(255,214,130,.15) var(--g,50%),transparent calc(var(--g,50%) + 18%)),rgba(255,214,130,.02);
   clip-path:inset(12.19% 5.333% 17.333% 5.333%);border-radius:0}
-/* Mithril: a pale iridescence (saturation .28) at .06, .46 at the band */
-.card3d[data-finish="3"] .sheen{background:linear-gradient(128deg,#b8e3ff,#d3b8ff,#ffe9b8,#b8ffd8,#b8e3ff);filter:hue-rotate(var(--h,0deg))}
-.card3d[data-finish="3"] .sheen-base{opacity:.06}
-.card3d[data-finish="3"] .sheen-band{opacity:.40}
-/* Shadow: a dark band (.32), and a green breath (.16) just past its edge */
+/* Mithril: a pale iridescence (saturation .28) at .06, .44 at the band */
+.card3d[data-finish="3"] .sheen{background:linear-gradient(128deg,#b8e3ff,#d3b8ff,#ffe9b8,#b8ffd8,#b8e3ff);filter:hue-rotate(var(--h,0deg));mix-blend-mode:color-dodge}
+.card3d[data-finish="3"] .sheen-base{opacity:.07}
+.card3d[data-finish="3"] .sheen-band{opacity:.42}
+/* Shadow: a dark band (.32), and a green wraith breath (.24) just past its edge */
 .card3d[data-finish="4"] .sheen-band{background:#000;opacity:.32}
-.card3d[data-finish="4"] .sheen-base{background:rgb(70,240,150);opacity:.18;
-  -webkit-mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) + 8%),#000 calc(var(--g,50%) + 12%),transparent calc(var(--g,50%) + 16%));
-  mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) + 8%),#000 calc(var(--g,50%) + 12%),transparent calc(var(--g,50%) + 16%))}
-.card-shadow{position:absolute;inset:5% 7% -2%;border-radius:6%;background:rgba(0,0,0,.6);filter:blur(22px);pointer-events:none}
+.card3d[data-finish="4"] .sheen-base{background:rgb(70,240,150);opacity:.24;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) + 7%),#000 calc(var(--g,50%) + 12%),transparent calc(var(--g,50%) + 17%));
+  mask-image:linear-gradient(128deg,transparent calc(var(--g,50%) + 7%),#000 calc(var(--g,50%) + 12%),transparent calc(var(--g,50%) + 17%))}
+.card-shadow{position:absolute;inset:5% 6% -3%;border-radius:6%;background:rgba(0,0,0,.68);filter:blur(24px);pointer-events:none}
+/* Holders (sow_ui_card_holder.hpp): Toploader and Graded Display Case in 3D around the card */
+.c3d-holder{position:absolute;pointer-events:none;transform-style:preserve-3d;display:none}
+.card3d.c3d-top .c3d-holder-top{display:block;inset:-4.8% -5.0% -3.4% -5.0%}
+.card3d.c3d-case .c3d-holder-case{display:block;inset:-19.2% -5.6% -4.2% -5.6%}
+.c3d-acrylic{position:absolute;inset:0;border-radius:14px;border:2px solid rgba(210,232,255,.34);
+  background:linear-gradient(135deg,rgba(215,236,255,.09),rgba(160,200,240,.025) 50%,rgba(255,255,255,.07));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 22px rgba(175,215,255,.08),0 0 16px rgba(130,195,255,.1)}
+.c3d-acrylic-b{transform:translateZ(-13px);opacity:.65}
+.c3d-acrylic-m{transform:translateZ(-5px);opacity:.4}
+.c3d-acrylic-f{transform:translateZ(20px)}
+.c3d-ag{position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(122deg,transparent calc(var(--hg,46%) - 9%),rgba(255,255,255,.22) var(--hg,46%),transparent calc(var(--hg,46%) + 4%)),
+             linear-gradient(122deg,transparent calc(var(--hg,46%) + 7%),rgba(220,242,255,.11) calc(var(--hg,46%) + 10%),transparent calc(var(--hg,46%) + 15%))}
+.c3d-clabel{position:absolute;left:5%;right:5%;top:2.4%;height:12.4%;border-radius:6px;
+  background:linear-gradient(180deg,#f0ece2,#dbd5c7);border:1px solid #968c7a;color:#1e1c1a;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px 4px 14px;
+  box-shadow:inset 5px 0 0 var(--accent,#8c9299),0 2px 6px rgba(0,0,0,.45);transform:translateZ(15px);overflow:hidden;container-type:inline-size;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.c3d-clabel-b{position:absolute;left:5%;right:5%;top:2.4%;height:12.4%;border-radius:6px;
+  background:linear-gradient(180deg,#242329,#141419);border:1px solid color-mix(in srgb,var(--accent,#8c9299) 55%,transparent);
+  color:var(--accent,#b8bec6);display:grid;place-items:center;font:700 11px/1.2 var(--f-display);letter-spacing:.12em;text-transform:uppercase;
+  transform:rotateY(180deg) translateZ(11px);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.c3d-cl-l{min-width:0;flex:1;display:grid;gap:1px}
+.c3d-cl-ser{font:700 2.5cqw/1.1 var(--f-body);letter-spacing:.06em;color:#605a52;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3d-cl-name{font:700 4.6cqw/1.1 var(--f-display);color:#1e1c1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3d-cl-pull{font:700 2.7cqw/1.15 var(--f-body);color:var(--band-lo,#3e4248);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c3d-cl-bars{display:flex;align-items:stretch;gap:1.5px;height:11px;margin-top:2px;overflow:hidden}
+.c3d-cl-bars i{display:block;background:#1e1c1a;flex:none}
+.c3d-cl-r{flex:none;background:#faf8f2;border:1.5px solid var(--accent,#8c9299);border-radius:5px;padding:3px 7px;text-align:center;min-width:24%}
+.c3d-cl-cond{font:700 3.7cqw/1.1 var(--f-display);color:#1e1c1a;text-transform:uppercase}
+.c3d-cl-num{font:700 2.3cqw/1.2 var(--f-body);color:var(--band-lo,#3e4248);text-transform:uppercase;white-space:nowrap}
+.c3d-hold-bar{display:inline-flex;border:1px solid var(--edge-hi);border-radius:8px;overflow:hidden;background:var(--panel)}
+.c3d-hold-btn{padding:6px 12px;border:0;background:transparent;color:var(--dim);font:500 13.5px/1.2 var(--f-body);cursor:pointer}
+.c3d-hold-btn:hover{color:var(--text);background:var(--panel-2)}
+.c3d-hold-btn.is-on{background:var(--accent-deep);color:#f4fbff}
 
 /* the back (DrawBack): the band's metal, the dark panel, the game's sizes as a share of the card's width */
-.face.back{transform:rotateY(180deg);container-type:inline-size;padding:2.133%;
-  background:linear-gradient(180deg,var(--band-hi,#ced2d8),var(--band-mid,#8c9299) 45%,var(--band-lo,#3e4248))}
+.face.back{transform:rotateY(180deg) translateZ(8px);container-type:inline-size;padding:2.133%;
+  background:linear-gradient(180deg,var(--band-hi,#ced2d8),var(--band-mid,#8c9299) 45%,var(--band-lo,#3e4248));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(0,0,0,.6)}
 .card3d[data-finish="3"] .face.back{background:linear-gradient(135deg,rgba(255,200,230,.28),rgba(160,230,255,.28)),linear-gradient(180deg,var(--band-hi),var(--band-mid) 45%,var(--band-lo))}
 .back-inner{position:relative;height:100%;overflow:hidden;border-radius:3.2%/2.3%;background:linear-gradient(180deg,#1a191c,#0a0a0c);
   box-shadow:inset 0 0 0 .27cqw color-mix(in srgb,var(--accent,#b8bec6) 55%,transparent);padding:2.4cqw 4cqw;color:#c8c6c0;font:400 2.6cqw/1.3 var(--f-body);text-align:left}
@@ -492,16 +566,69 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     <div class="stage">
       <div class="card3d" id="card" role="button" tabindex="0" aria-pressed="false" data-finish="0">
         <div class="card-shadow" id="card-shadow" aria-hidden="true"></div>
+        <div class="c3d-aura" aria-hidden="true"></div>
         <div class="card-body" id="card-body">
+          <div class="c3d-edges" id="card-edges" aria-hidden="true"></div>
           <div class="face front" id="card-front">
-            <div class="art-window"><img class="art" id="card-art" alt="" draggable="false"></div>
+            <div class="art-window">
+              <img class="art" id="card-art" alt="" draggable="false">
+              <div class="c3d-bounce" aria-hidden="true"></div>
+              <canvas class="c3d-motes" id="card-motes" aria-hidden="true"></canvas>
+            </div>
+            <div class="c3d-sbox" aria-hidden="true">
+              <div class="c3d-swall c3d-sw-t" id="c3d-sw-t"></div>
+              <div class="c3d-swall c3d-sw-b" id="c3d-sw-b"></div>
+              <div class="c3d-swall c3d-sw-l" id="c3d-sw-l"></div>
+              <div class="c3d-swall c3d-sw-r" id="c3d-sw-r"></div>
+            </div>
             <img class="frame" id="card-frame" alt="" draggable="false">
+            <div class="c3d-bevel" aria-hidden="true">
+              <div class="c3d-b-outer"></div>
+              <div class="c3d-b-panel"></div>
+              <div class="c3d-b-head"></div>
+              <div class="c3d-b-art"></div>
+              <div class="c3d-b-stats"></div>
+            </div>
+            <div class="c3d-lv-wrap" aria-hidden="true"><img class="c3d-lv-img" id="card-lv" alt="" draggable="false"></div>
+            <div class="c3d-lv-ring" aria-hidden="true"></div>
             <div class="sheen sheen-base"></div>
             <div class="sheen sheen-band"></div>
             <div class="glare"></div>
+            <div class="c3d-fx" aria-hidden="true">
+              <div class="c3d-grain"></div>
+              <div class="c3d-spot"></div>
+              <div class="c3d-rim"></div>
+            </div>
           </div>
           <div class="face back" id="card-back" aria-hidden="true"><div class="back-inner" id="card-back-inner"></div></div>
+          <div class="c3d-holder c3d-holder-top" aria-hidden="true">
+            <div class="c3d-acrylic c3d-acrylic-b"></div>
+            <div class="c3d-acrylic c3d-acrylic-f"><div class="c3d-ag"></div></div>
+          </div>
+          <div class="c3d-holder c3d-holder-case" aria-hidden="true">
+            <div class="c3d-acrylic c3d-acrylic-b"></div>
+            <div class="c3d-acrylic c3d-acrylic-m"></div>
+            <div class="c3d-clabel" id="card-case-label">
+              <div class="c3d-cl-l">
+                <div class="c3d-cl-ser" id="c3d-cl-ser">SOW:CE CAPTAIN CARDS</div>
+                <div class="c3d-cl-name" id="c3d-cl-name"></div>
+                <div class="c3d-cl-pull" id="c3d-cl-pull"></div>
+                <div class="c3d-cl-bars" id="c3d-cl-bars"></div>
+              </div>
+              <div class="c3d-cl-r">
+                <div class="c3d-cl-cond" id="c3d-cl-cond">MINT</div>
+                <div class="c3d-cl-num" id="c3d-cl-num">No. 0001</div>
+              </div>
+            </div>
+            <div class="c3d-clabel-b">SOW:CE CAPTAIN CARDS</div>
+            <div class="c3d-acrylic c3d-acrylic-f"><div class="c3d-ag"></div></div>
+          </div>
         </div>
+      </div>
+      <div class="c3d-hold-bar" role="group" aria-label="Card holder">
+        <button type="button" class="c3d-hold-btn is-on" data-holder="none" aria-pressed="true">Raw</button>
+        <button type="button" class="c3d-hold-btn" data-holder="top" aria-pressed="false">Toploader</button>
+        <button type="button" class="c3d-hold-btn" data-holder="case" aria-pressed="false">Display case</button>
       </div>
       <p class="stage-hint">Move over the card to tilt it. Click it, or press Enter, to turn it over.</p>
       <div class="stage-btns">
@@ -1207,7 +1334,102 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 
   // ---- the 3D card ----
   var card = $("card"), body = $("card-body"), shadow = $("card-shadow");
-  var view = { yaw: 0, pitch: 0, flip: 0, tYaw: 0, tPitch: 0, tFlip: 0, hover: false, last: 0, running: false };
+  var swT = $("c3d-sw-t"), swB = $("c3d-sw-b"), swL = $("c3d-sw-l"), swR = $("c3d-sw-r");
+  var motesCanvas = $("card-motes"), motesCtx = motesCanvas ? motesCanvas.getContext("2d") : null;
+  var TIER_MOTE = [
+    [195, 202, 212],   // Common: steel dust
+    [146, 236, 98],    // Uncommon: venom
+    [136, 206, 255],   // Rare: frost
+    [206, 134, 255],   // Epic: curse
+    [255, 212, 108],   // Legendary: gold
+    [255, 118, 52]     // Mythic: fire
+  ];
+  var FINISH_MOTE = { 2: [255, 222, 128], 3: [210, 240, 255], 4: [84, 246, 162] };
+  // Extruded metallic slab edges (7 slices, z = -1..-7px behind front face)
+  (function () {
+    var stack = $("card-edges");
+    if (!stack) return;
+    for (var i = 1; i <= 7; ++i) {
+      var s = el("div", "c3d-edge");
+      s.style.transform = "translateZ(" + (-i) + "px)";
+      s.style.filter = "brightness(" + (1.06 - i * 0.055).toFixed(3) + ")";
+      stack.appendChild(s);
+    }
+  })();
+  // Holder switcher (Raw | Toploader | Display case)
+  Array.prototype.forEach.call(document.querySelectorAll(".c3d-hold-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      var h = btn.dataset.holder || "none";
+      card.classList.toggle("c3d-top", h === "top");
+      card.classList.toggle("c3d-case", h === "case");
+      Array.prototype.forEach.call(document.querySelectorAll(".c3d-hold-btn"), function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+  });
+  var motes = [];
+  for (var mi = 0; mi < 20; ++mi) {
+    motes.push({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.9, vy: 0.03 + Math.random() * 0.06, vx: (Math.random() - 0.5) * 0.02, ph: mi * 0.73 });
+  }
+  var curMoteCol = TIER_MOTE[0];
+  function drawMotes(dt, nowSec, frontVisible) {
+    if (!motesCanvas || !motesCtx) return;
+    var w = motesCanvas.clientWidth || 320, h = motesCanvas.clientHeight || 340;
+    if (motesCanvas.width !== w || motesCanvas.height !== h) { motesCanvas.width = w; motesCanvas.height = h; }
+    motesCtx.clearRect(0, 0, w, h);
+    if (!frontVisible || reduceMotion.matches) return;
+    var r = curMoteCol[0], g = curMoteCol[1], b = curMoteCol[2];
+    for (var i = 0; i < motes.length; ++i) {
+      var m = motes[i];
+      m.y -= m.vy * dt;
+      m.x += (m.vx + Math.sin(nowSec * 1.4 + m.ph) * 0.014) * dt;
+      if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+      if (m.x < -0.05) m.x = 1.05;
+      if (m.x > 1.05) m.x = -0.05;
+      var a = (0.3 + 0.45 * Math.sin(nowSec * 2.2 + m.ph)) * Math.sin(Math.max(0, Math.min(1, m.y)) * Math.PI);
+      var gx = m.x * w, gy = m.y * h, rad = m.r * 4.8;
+      var grd = motesCtx.createRadialGradient(gx, gy, 0, gx, gy, rad);
+      grd.addColorStop(0, "rgba(" + r + "," + g + "," + b + "," + (a * 0.85).toFixed(3) + ")");
+      grd.addColorStop(0.35, "rgba(" + r + "," + g + "," + b + "," + (a * 0.32).toFixed(3) + ")");
+      grd.addColorStop(1, "rgba(" + r + "," + g + "," + b + ",0)");
+      motesCtx.fillStyle = grd;
+      motesCtx.beginPath();
+      motesCtx.arc(gx, gy, rad, 0, Math.PI * 2);
+      motesCtx.fill();
+    }
+  }
+  function buildCaseLabel(d) {
+    var ser = "SOW:CE CAPTAIN CARDS" + (d.made && d.made.length >= 4 ? "  " + d.made.slice(0, 4) : "");
+    $("c3d-cl-ser").textContent = ser;
+    $("c3d-cl-name").textContent = cap(d.name || "Unnamed captain", 40);
+    var pull = R.TIER_NAMES[d.tier] + (d.finish ? " " + R.FINISH_NAMES[d.finish] : "") +
+               (d.power > 0 ? "  ·  POWER " + d.power : "") + (d.level > 0 ? "  ·  LV " + d.level : "");
+    $("c3d-cl-pull").textContent = pull;
+    var cond = R.conditionOf(d.print < 1 ? 1 : d.print);
+    $("c3d-cl-cond").textContent = R.CONDITION_NAMES[cond];
+    $("c3d-cl-num").textContent = d.print > 1 ? "PRINT " + d.print : "No. " + pad4(d.serial);
+    var bars = $("c3d-cl-bars");
+    bars.textContent = "";
+    var bits = d.id || "";
+    if (!bits) {
+      var nm = d.name || "SOWCE";
+      for (var k = 0; k < nm.length; ++k) bits += "0123456789ABCDEF"[nm.charCodeAt(k) & 15];
+    }
+    var count = 0;
+    for (var i = 0; i < bits.length && count < 44; ++i) {
+      var v = parseInt(bits.charAt(i), 16);
+      if (isNaN(v)) v = 0;
+      for (var bit = 3; bit >= 0 && count < 44; --bit) {
+        var bar = el("i");
+        bar.style.width = ((v >> bit) & 1) ? "3px" : "1.5px";
+        bars.appendChild(bar);
+        ++count;
+      }
+    }
+  }
+  var view = { yaw: 0, pitch: 0, flip: 0, tYaw: 0, tPitch: 0, tFlip: 0, hover: false, mx: 0.5, my: 0.4, last: 0, running: false };
   function select(i) {
     sel = i;
     var c = list[i];
@@ -1215,20 +1437,25 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     if (!c) return;
     var d = c.res.card;
     var metal = METAL[d.tier], band = BAND[d.finish] || metal;
+    var accent = d.finish === 4 ? "#6ee2a0" : metal.accent;
+    curMoteCol = FINISH_MOTE[d.finish] || TIER_MOTE[d.tier] || TIER_MOTE[0];
     card.dataset.finish = String(d.finish);
-    card.style.setProperty("--accent", metal.accent);
+    card.style.setProperty("--accent", accent);
     card.style.setProperty("--band-hi", band.hi);
     card.style.setProperty("--band-mid", band.mid);
     card.style.setProperty("--band-lo", band.lo);
     card.style.setProperty("--name", NAME_COLOUR[d.finish] || "#f4f0e6");
+    card.style.setProperty("--c3d-glow", "rgba(" + curMoteCol[0] + "," + curMoteCol[1] + "," + curMoteCol[2] + ",0.34)");
     $("card-art").src = c.url;
     $("card-frame").src = c.url;
+    $("card-lv").src = c.url;
     card.setAttribute("aria-label", "The card of " + cap(d.name || "an unnamed captain", 60) + ". Press Enter to turn it over.");
     view.tFlip = 0;                                    // a new card shows its front
     view.flip = reduceMotion.matches ? 0 : view.flip;
     card.setAttribute("aria-pressed", "false");
     $("btn-flip").textContent = "Turn it over";
     buildBack(d);
+    buildCaseLabel(d);
     buildFacts(c);
     binderUi();
     start();
@@ -1246,34 +1473,37 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
   });
   card.addEventListener("pointermove", function (e) {
     var r = card.getBoundingClientRect();
-    var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+    var nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+    var ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
     view.hover = true;
+    view.mx = nx + 0.5;
+    view.my = ny + 0.5;
     // the side under the pointer is pushed away (rotateY + pushes the right edge away, rotateX - the bottom)
-    view.tYaw = Math.max(-0.5, Math.min(0.5, nx)) * 0.76;
-    view.tPitch = -Math.max(-0.5, Math.min(0.5, ny)) * 0.56;
+    view.tYaw = nx * 0.84;
+    view.tPitch = -ny * 0.62;
     start();
   });
   card.addEventListener("pointerleave", function () { view.hover = false; view.tYaw = 0; view.tPitch = 0; start(); });
 
   function frame(now) {
-    // the real step, so a slow machine keeps the motion's timing (the easing is exponential: stable at any step);
-    // capped only so a tab that comes back after a while does not jump
     var dt = view.last ? Math.min(0.25, (now - view.last) / 1000) : 0.016;
     view.last = now;
     var still = reduceMotion.matches || document.hidden;
+    var t = now / 1000;
     if (!view.hover && !still) {                       // a gentle sway at rest
-      var t = now / 1000;
-      view.tYaw = 0.10 * Math.sin(t * 0.6);
-      view.tPitch = 0.05 * Math.sin(t * 0.45 + 1.0);
+      view.tYaw = 0.14 * Math.sin(t * 0.65);
+      view.tPitch = 0.07 * Math.sin(t * 0.48 + 1.0);
+      view.mx = 0.5 + 0.24 * Math.sin(t * 0.65);
+      view.my = 0.44 - 0.18 * Math.sin(t * 0.48 + 1.0);
     }
     if (still && !view.hover) { view.tYaw = 0; view.tPitch = 0; }
     var k = still ? 1 : 1 - Math.exp(-dt * 10), kf = still ? 1 : 1 - Math.exp(-dt * 7);
     view.yaw += (view.tYaw - view.yaw) * k;
     view.pitch += (view.tPitch - view.pitch) * k;
     view.flip += (view.tFlip - view.flip) * kf;
-    apply();
+    apply(dt, t);
     var settled = Math.abs(view.flip - view.tFlip) < 0.001 && Math.abs(view.yaw - view.tYaw) < 0.0005 && Math.abs(view.pitch - view.tPitch) < 0.0005;
-    if (sel < 0 || (settled && (still || view.hover))) { view.running = false; view.last = 0; return; }
+    if (sel < 0 || (settled && still)) { view.running = false; view.last = 0; return; }
     requestAnimationFrame(frame);
   }
   function start() {
@@ -1281,19 +1511,33 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     view.running = true;
     requestAnimationFrame(frame);
   }
-  function apply() {
+  function apply(dt, t) {
     var turn = view.flip * 180;
     var side = turn > 90 ? -1 : 1;                     // seen from the back the tilt goes the other way
     var yaw = view.yaw * side, pitch = view.pitch;
     body.style.transform = "rotateX(" + (pitch * 57.2958).toFixed(3) + "deg) rotateY(" + (turn + yaw * 57.2958).toFixed(3) + "deg)";
-    var g = 0.5 - 1.6 * yaw + 1.1 * pitch;             // where the glare band sits along the diagonal (the game's formula)
+    var g = 0.5 - 1.6 * yaw + 1.1 * pitch;             // glare band along the diagonal
+    var hg = 0.5 - 2.3 * yaw + 1.5 * pitch;            // faster front acrylic reflection (holder)
     card.style.setProperty("--g", (g * 100).toFixed(2) + "%");
+    card.style.setProperty("--hg", (hg * 100).toFixed(2) + "%");
     card.style.setProperty("--h", ((0.9 * yaw - 0.7 * pitch) * 360).toFixed(1) + "deg");
-    card.style.setProperty("--px", (-Math.sin(yaw) * 4).toFixed(3) + "%");   // the picture behind the window moves against the frame
-    card.style.setProperty("--py", (Math.sin(pitch) * 4).toFixed(3) + "%");
-    shadow.style.transform = "translate(" + (yaw * 26).toFixed(1) + "px," + (14 - pitch * 22).toFixed(1) + "px) scale(" + (1 + Math.abs(yaw) * 0.08).toFixed(3) + ")";
+    card.style.setProperty("--px", (-Math.sin(yaw) * 6.4).toFixed(3) + "%");
+    card.style.setProperty("--py", (Math.sin(pitch) * 6.4).toFixed(3) + "%");
+    card.style.setProperty("--fsx", (-Math.sin(yaw) * 8.5).toFixed(1) + "px");
+    card.style.setProperty("--fsy", (4 + Math.sin(pitch) * 7.5).toFixed(1) + "px");
+    card.style.setProperty("--mx", (view.mx * 100).toFixed(1) + "%");
+    card.style.setProperty("--my", (view.my * 100).toFixed(1) + "%");
+    card.style.setProperty("--rim-ang", (128 + yaw * 95 - pitch * 65).toFixed(1) + "deg");
+    if (swL) {
+      swL.style.opacity = Math.max(0.25, Math.min(1, 0.6 + yaw * 1.4)).toFixed(2);
+      swR.style.opacity = Math.max(0.25, Math.min(1, 0.6 - yaw * 1.4)).toFixed(2);
+      swT.style.opacity = Math.max(0.25, Math.min(1, 0.7 - pitch * 1.4)).toFixed(2);
+      swB.style.opacity = Math.max(0.25, Math.min(1, 0.6 + pitch * 1.4)).toFixed(2);
+    }
+    shadow.style.transform = "translate(" + (yaw * 30).toFixed(1) + "px," + (16 - pitch * 24).toFixed(1) + "px) scale(" + (1.01 + Math.abs(yaw) * 0.09).toFixed(3) + ")";
     $("card-front").setAttribute("aria-hidden", turn > 90 ? "true" : "false");
     $("card-back").setAttribute("aria-hidden", turn > 90 ? "false" : "true");
+    drawMotes(dt || 0.016, t || 0, turn <= 90);
   }
   if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", start);
   document.addEventListener("visibilitychange", start);
