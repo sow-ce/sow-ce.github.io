@@ -1,0 +1,49 @@
+name: Suggest a feature
+description: Propose a new feature, option, or improvement for SoW:CE
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea for **Shadow of War: Community Edition**.
+        Please search open requests first and add a thumbs-up reaction if someone already suggested it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the mod
+      options:
+        - Captain Studio / Army / Nemesis
+        - Talion / Combat / Wings / Play As
+        - World / Outposts / Spawner
+        - Visuals / PostFX / Camera
+        - Drop-in Mod Loader / Plugins
+        - Setup / Saves / Linux & Steam Deck
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Describe the feature or improvement clearly.
+      placeholder: Example - Allow saving and loading favorite captain armor presets across regions...
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: How would you use it in game? (optional)
+      description: Any extra context, examples, or how you picture it working in the menu.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where do you play?
+      options:
+        - Steam (Windows)
+        - GOG (Windows)
+        - Microsoft Store (Windows)
+        - Linux / Steam Deck (Proton)
+        - Any / Not sure
+    validations:
+      required: false
