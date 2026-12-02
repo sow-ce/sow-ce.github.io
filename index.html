@@ -319,6 +319,70 @@ html.harvest{
   .ring{animation:ring-spin 200s linear infinite!important}
 }
 </style>
+<style id="inbox-css">
+/* Hidden owner feature-request inbox (only shown via ?inbox, Alt+Shift+I, or pinned in owner's browser) */
+.ib-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(17,19,26,.94);color:var(--text);border:1px solid var(--accent-deep);font:600 13.5px/1 var(--f-body);cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .15s,background .15s}
+.ib-fab:hover{border-color:var(--accent);background:var(--panel-2)}
+.ib-fab svg{width:15px;height:15px;color:var(--accent-hi);flex:none}
+.ib-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--primary);color:#fff;font:600 11.5px/1 var(--f-mono)}
+.ib-badge.is-zero{background:var(--panel-2);color:var(--dim)}
+.ib-back{position:fixed;inset:0;z-index:90;background:rgba(5,6,10,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ib-panel{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(580px,100vw);background:var(--bg);border-left:1px solid var(--edge-hi);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.65);color:var(--text)}
+.ib-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--edge);background:var(--bg-deep)}
+.ib-title{display:flex;align-items:center;gap:10px;min-width:0}
+.ib-title h2{font:700 20px/1.2 var(--f-display);margin:0}
+.ib-head-btns{display:flex;align-items:center;gap:6px;flex:none}
+.ib-btn{background:var(--panel);color:var(--text);border:1px solid var(--edge-hi);border-radius:6px;padding:6px 10px;font:600 12.5px/1.2 var(--f-body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:border-color .15s,background .15s,color .15s}
+.ib-btn:hover{border-color:var(--accent-deep);color:var(--accent-hi);background:var(--panel-2)}
+.ib-btn:disabled{opacity:.5;cursor:default}
+.ib-btn-pri{background:var(--primary);border-color:var(--primary-hi);color:#fff}
+.ib-btn-pri:hover{background:var(--primary-hi);color:#fff;border-color:var(--accent)}
+.ib-btn-on{background:rgba(102,191,242,.15);border-color:var(--accent);color:var(--accent-hi)}
+.ib-bar{padding:12px 18px;border-bottom:1px solid var(--edge);display:grid;gap:10px;background:var(--panel)}
+.ib-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ib-tab{background:transparent;border:1px solid var(--edge);border-radius:999px;padding:5px 11px;font:600 12.5px/1.2 var(--f-body);color:var(--dim);cursor:pointer}
+.ib-tab:hover{color:var(--text);border-color:var(--edge-hi)}
+.ib-tab[aria-pressed="true"]{background:rgba(102,191,242,.14);border-color:var(--accent-deep);color:var(--accent-hi)}
+.ib-controls{display:flex;gap:8px;align-items:center}
+.ib-controls input,.ib-controls select{background:var(--bg-deep);border:1px solid var(--edge-hi);border-radius:6px;padding:7px 10px;color:var(--text);font:13.5px var(--f-body)}
+.ib-controls input{flex:1;min-width:0}
+.ib-controls input:focus,.ib-controls select:focus,.ib-note textarea:focus,.ib-reply textarea:focus,.ib-cfg input:focus{border-color:var(--accent-deep);outline:none}
+.ib-meta{padding:8px 18px;font:500 12px/1.4 var(--f-mono);color:var(--faint);border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ib-list{flex:1;overflow-y:auto;padding:12px 18px 20px;display:grid;gap:10px;align-content:start}
+.ib-card{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:13px 15px;display:grid;gap:8px}
+.ib-card.is-new{border-color:var(--accent-deep);box-shadow:inset 3px 0 0 var(--accent)}
+.ib-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ib-card-h{font:600 15px/1.35 var(--f-body);color:var(--text);margin:0;min-width:0;overflow-wrap:anywhere}
+.ib-num{font:500 12px/1 var(--f-mono);color:var(--faint);margin-right:6px}
+.ib-votes{flex:none;font:600 12px/1 var(--f-mono);padding:4px 8px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--edge-hi);color:var(--accent-hi)}
+.ib-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ib-pill{font:600 10.5px/1 var(--f-mono);letter-spacing:.04em;padding:3px 7px;border-radius:4px;border:1px solid var(--edge-hi);color:var(--dim);background:var(--bg-deep)}
+.ib-pill-new{color:#fff;background:var(--primary);border-color:var(--accent);text-transform:uppercase}
+.ib-pill-area{color:var(--accent-hi);border-color:var(--accent-deep)}
+.ib-pill-planned{color:#8cd9ff;border-color:#2c6e9b}
+.ib-pill-in-progress{color:var(--warn);border-color:#7d6230}
+.ib-pill-shipped{color:var(--ok);border-color:#346f48}
+.ib-pill-closed{color:var(--faint)}
+.ib-sub{font:500 12px/1.35 var(--f-mono);color:var(--faint)}
+.ib-body{font-size:13.5px;line-height:1.55;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.ib-more{border-top:1px solid var(--edge);padding-top:8px;display:grid;gap:8px}
+.ib-more-lbl{font:600 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.ib-actions{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.ib-note,.ib-reply{display:grid;gap:6px;padding-top:4px}
+.ib-note textarea,.ib-reply textarea{width:100%;min-height:54px;resize:vertical;background:var(--bg-deep);border:1px solid var(--edge-hi);border-radius:6px;padding:7px 9px;color:var(--text);font:13px/1.45 var(--f-body)}
+.ib-note-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 11.5px var(--f-mono);color:var(--faint)}
+.ib-empty{text-align:center;color:var(--dim);padding:34px 16px;font-size:14.5px;line-height:1.55}
+.ib-err{padding:10px 14px;border-radius:6px;background:rgba(218,108,108,.12);border:1px solid rgba(218,108,108,.35);color:#f3a3a3;font-size:13px}
+.ib-foot{border-top:1px solid var(--edge);background:var(--bg-deep);padding:10px 18px}
+.ib-foot > details > summary{list-style:none;cursor:pointer;font:600 12.5px/1.3 var(--f-body);color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.ib-foot > details > summary::-webkit-details-marker{display:none}
+.ib-foot > details > summary:hover{color:var(--accent-hi)}
+.ib-cfg{margin-top:10px;display:grid;gap:10px;font-size:12.5px;color:var(--dim)}
+.ib-cfg label.ib-chk{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)}
+.ib-cfg-row{display:flex;gap:6px;align-items:center}
+.ib-cfg-row input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--edge-hi);border-radius:6px;padding:6px 9px;color:var(--text);font:12.5px var(--f-mono)}
+.ib-cfg-help{font-size:12px;color:var(--faint);line-height:1.5;margin:0}
+</style>
 <script id="season-js">
 (function () {
   try {
@@ -959,6 +1023,470 @@ html.harvest{
   json("https://abacus.jasoncameron.dev/" + (seen ? "get" : "hit") + "/sow-ce/visits").then(function (c) {
     if (typeof c.value === "number") { counts.visits = c.value; show(); }
   }).catch(function () {});
+})();
+
+/* Hidden owner inbox: never shown or fetched for regular visitors.
+   Opens on ?inbox, Alt+Shift+I, or when pinned in this browser via localStorage. */
+(function () {
+  "use strict";
+  if (!window.fetch) return;
+  var REPO = "sow-ce/sow-ce.github.io";
+  var K_PIN = "sowce-owner-inbox";
+  var K_TOK = "sowce-gh-token";
+  var K_SEEN = "sowce-inbox-seen";
+  var K_NOTES = "sowce-inbox-notes";
+  var STATUS_LABELS = ["planned", "in-progress", "shipped"];
+
+  var st = {
+    mounted: false, open: false, loading: false, err: "", statusMsg: "",
+    filter: "open", sort: "newest", q: "", issues: [], expanded: {}, replyOpen: {},
+    seen: readJson(K_SEEN), notes: readJson(K_NOTES)
+  };
+  var ui = {};
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function lsSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function readJson(k) { try { var v = JSON.parse(lsGet(k) || "{}"); return (v && typeof v === "object") ? v : {}; } catch (e) { return {}; } }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeGhUrl(u) {
+    u = String(u || "").trim();
+    return /^https:\/\/github\.com\/sow-ce\/sow-ce\.github\.io\/issues\/\d+$/i.test(u) ? u : "https://github.com/" + REPO + "/issues";
+  }
+  function relTime(iso) {
+    var ms = Date.now() - Date.parse(iso || "");
+    if (!isFinite(ms) || ms < 0) return "just now";
+    var m = Math.floor(ms / 60000);
+    if (m < 1) return "just now";
+    if (m < 60) return m + "m ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + "h ago";
+    var d = Math.floor(h / 24);
+    if (d < 30) return d + "d ago";
+    return String(iso || "").slice(0, 10);
+  }
+  function parseBody(raw) {
+    var text = String(raw || "").replace(/\r\n/g, "\n").trim();
+    var out = { area: "", idea: "", usecase: "", platform: "", fallback: text };
+    var parts = text.split(/^###\s+/m);
+    if (parts.length <= 1) return out;
+    parts.slice(1).forEach(function (chunk) {
+      var nl = chunk.indexOf("\n");
+      if (nl < 0) return;
+      var head = chunk.slice(0, nl).trim().toLowerCase();
+      var val = chunk.slice(nl + 1).trim();
+      if (!val || val === "_No response_") val = "";
+      if (head.indexOf("area") === 0) out.area = val;
+      else if (head.indexOf("what would you like") === 0) out.idea = val;
+      else if (head.indexOf("how would you use") === 0) out.usecase = val;
+      else if (head.indexOf("where do you play") === 0) out.platform = val;
+    });
+    return out;
+  }
+  function isUnread(iss) {
+    return iss.state === "open" && st.seen[String(iss.number)] !== iss.updated_at;
+  }
+  function unreadCount() {
+    return st.issues.reduce(function (n, x) { return n + (isUnread(x) ? 1 : 0); }, 0);
+  }
+  function hasLabel(iss, name) {
+    return (iss.labels || []).some(function (l) { return l && l.name === name; });
+  }
+  function cleanTitle(t) {
+    return String(t || "").replace(/^\[Feature\]:\s*/i, "").trim() || String(t || "");
+  }
+  function ghHeaders(write) {
+    var h = { "Accept": "application/vnd.github+json" };
+    var tok = lsGet(K_TOK).trim();
+    if (tok) h["Authorization"] = "Bearer " + tok;
+    if (write) h["Content-Type"] = "application/json";
+    return h;
+  }
+  function ghFetch(path, opts) {
+    opts = opts || {};
+    return fetch("https://api.github.com/repos/" + REPO + path, {
+      method: opts.method || "GET",
+      headers: ghHeaders(!!opts.body),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+        if (!r.ok) {
+          var msg = (data && data.message) ? data.message : ("HTTP " + r.status);
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  function mount() {
+    if (st.mounted) return;
+    st.mounted = true;
+
+    var fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "ib-fab";
+    fab.hidden = true;
+    fab.setAttribute("aria-label", "Open feature requests inbox");
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Requests</span><span class="ib-badge is-zero" id="ib-fab-n">0</span>';
+    fab.addEventListener("click", openDrawer);
+
+    var back = document.createElement("div");
+    back.className = "ib-back";
+    back.hidden = true;
+    back.addEventListener("click", closeDrawer);
+
+    var panel = document.createElement("aside");
+    panel.className = "ib-panel";
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Feature requests inbox");
+    panel.innerHTML =
+      '<div class="ib-head">' +
+        '<div class="ib-title"><h2>Feature Requests</h2><span class="ib-badge is-zero" id="ib-head-n">0</span></div>' +
+        '<div class="ib-head-btns">' +
+          '<button type="button" class="ib-btn" id="ib-refresh">Refresh</button>' +
+          '<button type="button" class="ib-btn" id="ib-markall">Mark all read</button>' +
+          '<button type="button" class="ib-btn" id="ib-close" aria-label="Close inbox">Close</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ib-bar">' +
+        '<div class="ib-tabs" id="ib-tabs">' +
+          '<button type="button" class="ib-tab" data-f="open" aria-pressed="true">Open</button>' +
+          '<button type="button" class="ib-tab" data-f="new" aria-pressed="false">New</button>' +
+          '<button type="button" class="ib-tab" data-f="planned" aria-pressed="false">Planned</button>' +
+          '<button type="button" class="ib-tab" data-f="closed" aria-pressed="false">Closed</button>' +
+          '<button type="button" class="ib-tab" data-f="all" aria-pressed="false">All</button>' +
+        '</div>' +
+        '<div class="ib-controls">' +
+          '<input id="ib-q" type="search" autocomplete="off" placeholder="Search title, area, platform, author, notes...">' +
+          '<select id="ib-sort" aria-label="Sort requests">' +
+            '<option value="newest">Newest</option>' +
+            '<option value="votes">Most upvoted</option>' +
+            '<option value="updated">Recently updated</option>' +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ib-meta"><span id="ib-count">Loading...</span><span id="ib-mode"></span></div>' +
+      '<div class="ib-list" id="ib-list"></div>' +
+      '<div class="ib-foot"><details id="ib-settings"><summary><span>Owner settings (stored only in this browser)</span><span>+</span></summary>' +
+        '<div class="ib-cfg">' +
+          '<label class="ib-chk"><input type="checkbox" id="ib-pin"> Show floating Requests pill on future visits in this browser</label>' +
+          '<div class="ib-cfg-row">' +
+            '<input type="password" id="ib-tok" autocomplete="off" placeholder="Optional GitHub fine-grained token (Issues: Read &amp; write)">' +
+            '<button type="button" class="ib-btn" id="ib-tok-save">Save</button>' +
+            '<button type="button" class="ib-btn" id="ib-tok-clear">Clear</button>' +
+          '</div>' +
+          '<p class="ib-cfg-help">Read-only viewing, New tracking, and private notes work without a token. Add a fine-grained token scoped only to <code>sow-ce/sow-ce.github.io</code> (Issues: Read &amp; write) to tag, reply, or close here. Shortcut: <code>Alt+Shift+I</code> or bookmark <code>?inbox</code>.</p>' +
+        '</div>' +
+      '</details></div>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(back);
+    document.body.appendChild(panel);
+
+    ui.fab = fab; ui.fabN = fab.querySelector("#ib-fab-n");
+    ui.back = back; ui.panel = panel;
+    ui.headN = panel.querySelector("#ib-head-n");
+    ui.count = panel.querySelector("#ib-count");
+    ui.mode = panel.querySelector("#ib-mode");
+    ui.list = panel.querySelector("#ib-list");
+    ui.q = panel.querySelector("#ib-q");
+    ui.sort = panel.querySelector("#ib-sort");
+    ui.pin = panel.querySelector("#ib-pin");
+    ui.tok = panel.querySelector("#ib-tok");
+
+    ui.pin.checked = lsGet(K_PIN) === "1";
+    ui.tok.value = lsGet(K_TOK);
+    syncFab();
+
+    panel.querySelector("#ib-close").addEventListener("click", closeDrawer);
+    panel.querySelector("#ib-refresh").addEventListener("click", function () { loadIssues(); });
+    panel.querySelector("#ib-markall").addEventListener("click", function () {
+      st.issues.forEach(function (x) { st.seen[String(x.number)] = x.updated_at; });
+      lsSet(K_SEEN, JSON.stringify(st.seen));
+      render();
+    });
+    panel.querySelector("#ib-tabs").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-f]");
+      if (!b) return;
+      st.filter = b.getAttribute("data-f");
+      panel.querySelectorAll("#ib-tabs .ib-tab").forEach(function (t) {
+        t.setAttribute("aria-pressed", String(t.getAttribute("data-f") === st.filter));
+      });
+      render();
+    });
+    ui.q.addEventListener("input", function () { st.q = ui.q.value; render(); });
+    ui.sort.addEventListener("change", function () { st.sort = ui.sort.value; render(); });
+    ui.pin.addEventListener("change", function () {
+      lsSet(K_PIN, ui.pin.checked ? "1" : "");
+      syncFab();
+    });
+    panel.querySelector("#ib-tok-save").addEventListener("click", function () {
+      lsSet(K_TOK, ui.tok.value.trim());
+      st.statusMsg = ui.tok.value.trim() ? "Token saved locally (write actions unlocked)." : "Token cleared.";
+      loadIssues();
+    });
+    panel.querySelector("#ib-tok-clear").addEventListener("click", function () {
+      ui.tok.value = "";
+      lsSet(K_TOK, "");
+      st.statusMsg = "Token cleared (read-only mode).";
+      render();
+    });
+
+    ui.list.addEventListener("click", onListClick);
+    ui.list.addEventListener("input", function (e) {
+      var ta = e.target.closest("[data-note]");
+      if (!ta) return;
+      var num = ta.getAttribute("data-note");
+      var v = ta.value;
+      if (v.trim()) st.notes[num] = v; else delete st.notes[num];
+      lsSet(K_NOTES, JSON.stringify(st.notes));
+      var saved = ta.parentNode.querySelector("[data-note-st]");
+      if (saved) saved.textContent = v.trim() ? "Saved locally" : "";
+    });
+  }
+
+  function syncFab() {
+    if (!ui.fab) return;
+    var n = unreadCount();
+    ui.fabN.textContent = String(n);
+    ui.fabN.classList.toggle("is-zero", n === 0);
+    ui.headN.textContent = String(n);
+    ui.headN.classList.toggle("is-zero", n === 0);
+    ui.fab.hidden = st.open || lsGet(K_PIN) !== "1";
+  }
+
+  function openDrawer() {
+    mount();
+    st.open = true;
+    ui.back.hidden = false;
+    ui.panel.hidden = false;
+    syncFab();
+    if (!st.issues.length && !st.loading) loadIssues();
+    else render();
+  }
+
+  function closeDrawer() {
+    if (!st.open) return;
+    st.open = false;
+    ui.back.hidden = true;
+    ui.panel.hidden = true;
+    syncFab();
+  }
+
+  function loadIssues() {
+    st.loading = true;
+    st.err = "";
+    render();
+    ghFetch("/issues?state=all&labels=enhancement&per_page=100").then(function (rows) {
+      st.issues = (Array.isArray(rows) ? rows : []).filter(function (x) { return x && !x.pull_request; });
+      st.loading = false;
+      render();
+    }).catch(function (e) {
+      st.loading = false;
+      st.err = "Could not load requests from GitHub: " + (e && e.message ? e.message : String(e));
+      render();
+    });
+  }
+
+  function onListClick(e) {
+    var b = e.target.closest("[data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act");
+    var num = b.getAttribute("data-num");
+    var iss = st.issues.find(function (x) { return String(x.number) === num; });
+    if (!iss) return;
+
+    if (act === "toggle-more") {
+      st.expanded[num] = !st.expanded[num];
+      render();
+    } else if (act === "toggle-read") {
+      if (isUnread(iss)) st.seen[num] = iss.updated_at;
+      else delete st.seen[num];
+      lsSet(K_SEEN, JSON.stringify(st.seen));
+      render();
+    } else if (act === "toggle-reply") {
+      st.replyOpen[num] = !st.replyOpen[num];
+      if (st.replyOpen[num]) st.expanded[num] = true;
+      render();
+    } else if (act === "label") {
+      var lbl = b.getAttribute("data-lbl");
+      var cur = (iss.labels || []).map(function (l) { return l.name; });
+      var next = cur.indexOf(lbl) >= 0 ? cur.filter(function (x) { return x !== lbl; }) : cur.concat([lbl]);
+      b.disabled = true;
+      ghFetch("/issues/" + iss.number, { method: "PATCH", body: { labels: next } }).then(function (upd) {
+        iss.labels = upd.labels || [];
+        iss.updated_at = upd.updated_at || iss.updated_at;
+        st.seen[num] = iss.updated_at;
+        lsSet(K_SEEN, JSON.stringify(st.seen));
+        st.statusMsg = "Updated #" + iss.number + " labels.";
+        render();
+      }).catch(function (err) {
+        st.err = "Label update failed: " + err.message;
+        render();
+      });
+    } else if (act === "state") {
+      var nextState = iss.state === "open" ? "closed" : "open";
+      b.disabled = true;
+      ghFetch("/issues/" + iss.number, { method: "PATCH", body: { state: nextState } }).then(function (upd) {
+        iss.state = upd.state || nextState;
+        iss.updated_at = upd.updated_at || iss.updated_at;
+        st.seen[num] = iss.updated_at;
+        lsSet(K_SEEN, JSON.stringify(st.seen));
+        st.statusMsg = (iss.state === "closed" ? "Closed #" : "Reopened #") + iss.number + ".";
+        render();
+      }).catch(function (err) {
+        st.err = "Status change failed: " + err.message;
+        render();
+      });
+    } else if (act === "send-reply") {
+      var box = ui.list.querySelector('textarea[data-reply="' + num + '"]');
+      var text = box ? box.value.trim() : "";
+      if (!text) return;
+      b.disabled = true;
+      ghFetch("/issues/" + iss.number + "/comments", { method: "POST", body: { body: text } }).then(function () {
+        st.replyOpen[num] = false;
+        iss.comments = (iss.comments || 0) + 1;
+        st.statusMsg = "Posted reply on #" + iss.number + ".";
+        loadIssues();
+      }).catch(function (err) {
+        st.err = "Reply failed: " + err.message;
+        render();
+      });
+    }
+  }
+
+  function render() {
+    if (!st.mounted) return;
+    syncFab();
+    var hasTok = !!lsGet(K_TOK).trim();
+    ui.mode.textContent = st.statusMsg || (hasTok ? "Write enabled (local token)" : "Read-only (no token)");
+
+    var q = st.q.trim().toLowerCase();
+    var shown = st.issues.filter(function (x) {
+      if (st.filter === "open" && x.state !== "open") return false;
+      if (st.filter === "new" && !isUnread(x)) return false;
+      if (st.filter === "planned" && !(x.state === "open" && (hasLabel(x, "planned") || hasLabel(x, "in-progress")))) return false;
+      if (st.filter === "closed" && x.state !== "closed") return false;
+      if (q) {
+        var hay = (x.title + " " + (x.body || "") + " " + (x.user ? x.user.login : "") + " " +
+                   (x.labels || []).map(function (l) { return l.name; }).join(" ") + " " +
+                   (st.notes[String(x.number)] || "")).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).slice();
+
+    shown.sort(function (a, b) {
+      if (st.sort === "votes") {
+        var va = (a.reactions && a.reactions["+1"]) || 0;
+        var vb = (b.reactions && b.reactions["+1"]) || 0;
+        if (vb !== va) return vb - va;
+      } else if (st.sort === "updated") {
+        return Date.parse(b.updated_at || 0) - Date.parse(a.updated_at || 0);
+      }
+      return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
+    });
+
+    ui.count.textContent = st.loading ? "Loading from GitHub..." :
+      shown.length + " shown · " + unreadCount() + " new · " + st.issues.length + " total";
+
+    var html = "";
+    if (st.err) html += '<div class="ib-err">' + esc(st.err) + "</div>";
+    if (!st.loading && !shown.length) {
+      html += '<div class="ib-empty">' +
+        (st.issues.length ? "No feature requests match this filter." :
+          "No feature requests submitted yet. Once players submit via Suggest a feature, they will show up right here.") +
+        "</div>";
+      ui.list.innerHTML = html;
+      return;
+    }
+
+    shown.forEach(function (iss) {
+      var num = String(iss.number);
+      var unread = isUnread(iss);
+      var parsed = parseBody(iss.body);
+      var votes = (iss.reactions && iss.reactions["+1"]) || 0;
+      var exp = !!st.expanded[num];
+      var note = st.notes[num] || "";
+      var summary = parsed.idea || parsed.fallback || "(No description)";
+      if (!exp && summary.length > 220) summary = summary.slice(0, 220) + "...";
+
+      var tags = "";
+      if (unread) tags += '<span class="ib-pill ib-pill-new">New</span>';
+      if (iss.state === "closed") tags += '<span class="ib-pill ib-pill-closed">Closed</span>';
+      if (parsed.area) tags += '<span class="ib-pill ib-pill-area">' + esc(parsed.area) + "</span>";
+      if (parsed.platform) tags += '<span class="ib-pill">' + esc(parsed.platform) + "</span>";
+      STATUS_LABELS.forEach(function (sl) {
+        if (hasLabel(iss, sl)) tags += '<span class="ib-pill ib-pill-' + sl + '">' + esc(sl) + "</span>";
+      });
+
+      var more = "";
+      if (exp) {
+        more += '<div class="ib-more">';
+        if (parsed.usecase) {
+          more += '<div><p class="ib-more-lbl">In-game use case</p><p class="ib-body">' + esc(parsed.usecase) + "</p></div>";
+        }
+        more += '<div class="ib-note"><p class="ib-more-lbl">Your private note (this browser only)</p>' +
+          '<textarea data-note="' + num + '" placeholder="Jot down triage notes here - never sent to GitHub...">' + esc(note) + '</textarea>' +
+          '<div class="ib-note-row"><span data-note-st>' + (note.trim() ? "Saved locally" : "") + "</span></div></div>";
+        if (hasTok && st.replyOpen[num]) {
+          more += '<div class="ib-reply"><p class="ib-more-lbl">Public reply on GitHub</p>' +
+            '<textarea data-reply="' + num + '" placeholder="Write a reply to post on this request..."></textarea>' +
+            '<div class="ib-actions"><button type="button" class="ib-btn ib-btn-pri" data-act="send-reply" data-num="' + num + '">Post reply</button></div></div>';
+        }
+        more += "</div>";
+      }
+
+      var acts = '<button type="button" class="ib-btn" data-act="toggle-more" data-num="' + num + '">' + (exp ? "Less" : "Details &amp; note") + "</button>" +
+        '<button type="button" class="ib-btn" data-act="toggle-read" data-num="' + num + '">' + (unread ? "Mark read" : "Mark unread") + "</button>" +
+        '<a class="ib-btn" href="' + esc(safeGhUrl(iss.html_url)) + '" target="_blank" rel="noopener">Open on GitHub</a>';
+      if (hasTok) {
+        STATUS_LABELS.forEach(function (sl) {
+          var on = hasLabel(iss, sl);
+          acts += '<button type="button" class="ib-btn' + (on ? " ib-btn-on" : "") + '" data-act="label" data-lbl="' + sl + '" data-num="' + num + '">' + esc(sl) + "</button>";
+        });
+        acts += '<button type="button" class="ib-btn" data-act="toggle-reply" data-num="' + num + '">Reply</button>';
+        acts += '<button type="button" class="ib-btn" data-act="state" data-num="' + num + '">' + (iss.state === "open" ? "Close" : "Reopen") + "</button>";
+      }
+
+      html += '<article class="ib-card' + (unread ? " is-new" : "") + '">' +
+        '<div class="ib-card-top"><h3 class="ib-card-h"><span class="ib-num">#' + num + "</span>" + esc(cleanTitle(iss.title)) + "</h3>" +
+        '<span class="ib-votes" title="Thumbs-up votes">+' + votes + "</span></div>" +
+        '<div class="ib-tags">' + tags + "</div>" +
+        '<p class="ib-sub">by @' + esc(iss.user ? iss.user.login : "unknown") + " · " + esc(relTime(iss.created_at)) +
+        (iss.comments ? " · " + iss.comments + (iss.comments === 1 ? " comment" : " comments") : "") +
+        (note.trim() && !exp ? " · has private note" : "") + "</p>" +
+        '<p class="ib-body">' + esc(summary) + "</p>" +
+        more +
+        '<div class="ib-actions">' + acts + "</div>" +
+        "</article>";
+    });
+    ui.list.innerHTML = html;
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && st.open) { closeDrawer(); return; }
+    if (e.altKey && e.shiftKey && (e.key === "I" || e.key === "i")) {
+      e.preventDefault();
+      if (st.open) closeDrawer(); else openDrawer();
+    }
+  });
+
+  var wantUrl = /[?&]inbox(?:=(?:1|true))?(?:&|$)/i.test(location.search);
+  var pinned = lsGet(K_PIN) === "1";
+  if (wantUrl) {
+    openDrawer();
+  } else if (pinned) {
+    mount();
+    loadIssues();
+  }
 })();
 </script>
 </body></html>
