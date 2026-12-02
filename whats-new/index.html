@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What's new in SoW:CE</title>
-<meta name="description" content="What's new in the SoW:CE mod menu for Shadow of War, step by step: drop-in mods, wings and flight, The Outpost War and Shadow of Mordor content.">
+<meta name="description" content="What's new in the SoW:CE mod menu for Shadow of War, step by step: Linux, Steam Deck and Proton compatibility, drop-in mods, wings and flight, The Outpost War and Shadow of Mordor content.">
 <meta name="theme-color" content="#66bff2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SoW:CE">
 <meta property="og:title" content="What's new in SoW:CE">
-<meta property="og:description" content="What's new in the SoW:CE mod menu for Shadow of War, step by step: drop-in mods, wings and flight, The Outpost War and Shadow of Mordor content.">
+<meta property="og:description" content="What's new in the SoW:CE mod menu for Shadow of War, step by step: Linux, Steam Deck and Proton compatibility, drop-in mods, wings and flight, The Outpost War and Shadow of Mordor content.">
 <meta property="og:url" content="https://sow-ce.github.io/whats-new/">
 <meta property="og:image" content="https://sow-ce.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -351,7 +351,7 @@ main section[id]{scroll-margin-top:84px}
 })();
 </script>
 </head><body>
-<a class="skip" href="#mods">Skip to the guides</a>
+<a class="skip" href="#linux">Skip to the guides</a>
 <header class="top">
   <div class="wrap">
     <nav class="nav nav-l" aria-label="Home page sections">
@@ -378,9 +378,10 @@ main section[id]{scroll-margin-top:84px}
 <main>
 <div class="wrap wn-intro">
   <h1>What's new in SoW:CE</h1>
-  <p class="wn-date">Build of 27 November 2026</p>
-  <p class="wn-lead">Quick-start guides for this build's four major additions.</p>
+  <p class="wn-date">Build of 2 December 2026</p>
+  <p class="wn-lead">Quick-start guides for Linux / Steam Deck testing and this build's major features.</p>
   <ul class="wn-jump">
+    <li><a href="#linux">Linux &amp; Steam Deck</a></li>
     <li><a href="#mods">Drop-in mods</a></li>
     <li><a href="#wings">Wings &amp; flight</a></li>
     <li><a href="#outposts">The Outpost War</a></li>
@@ -388,6 +389,25 @@ main section[id]{scroll-margin-top:84px}
   </ul>
   <p class="wn-more">Full change list in <a href="../#changelog">patch notes</a> &middot; <a href="../download/">Download SoW:CE</a></p>
 </div>
+
+<section class="section" id="linux" aria-labelledby="linux-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="linux-title">Linux, Steam Deck &amp; Proton</h2>
+      <p class="sec-lead">Now ready for community testing on Proton 7.0-6, Proton 9.0, and GE-Proton 11+ — for both Steam and GOG copies.</p>
+    </header>
+    <ol class="howto">
+      <li>Download <code>SoWCE_Setup</code> from the <a href="../download/">download page</a>, add it as a Non-Steam Game in Steam (or run it in Heroic / Wine), force Proton, and click <b>Install</b>.</li>
+      <li><b>Steam copy:</b> Click <b>Copy Steam launch option</b> in the setup, paste it into Shadow of War &gt; Properties &gt; Launch Options, and press Play normally.</li>
+      <li><b>GOG copy (Heroic / Lutris):</b> Heroic native and Flatpak GOG installs are auto-detected. Set Heroic's Alternative EXE (or Lutris's Executable) to <code>x64/sowframework/sowce_boot.exe</code>, pick Proton or GE-Proton, and launch.</li>
+      <li>Press <b>TAB</b> or <b>F9</b> in game to open the mod menu (adjust <code>Settings &gt; Scale</code> if you want a smaller layout on Steam Deck's 1280&times;800 screen).</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>What was fixed for Linux &amp; Proton?</summary><p>Eliminated the boot crash against Steam's VC++ 2015 runtime in fresh Proton prefixes, removed missing Windows-only DLL imports, embedded precompiled <code>OPT3</code> DXBC shaders for PostFX Manager, PostFX Enhancer, and the Piece Picker (no <code>vkd3d-shader</code> errors or startup stalls), and fixed Wine render-thread stalls and VRAM budget detection.</p></details>
+      <details class="qa"><summary>Updates &amp; sending feedback</summary><p>Auto-updates stay off under Wine — grab newer builds from this site and run the setup again. If you hit an issue on Linux or Steam Deck, click <b>Report a problem</b> in the setup (saves to your Linux desktop) and share the zip on Discord.</p></details>
+    </div>
+  </div>
+</section>
 
 <section class="section section-alt" id="mods" aria-labelledby="mods-title">
   <div class="wrap narrow">
