@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse & upvote existing feature requests
+    url: https://github.com/sow-ce/sow-ce.github.io/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement
+    about: Check what others have already requested and vote with a thumbs-up reaction.
+  - name: Questions & bug reports (Discord)
+    url: https://discord.gg/shadow-of-war-modding-community-1135521354838458438
+    about: For troubleshooting, install help, or bug reports (use Report a problem in SoW-CE Tools), join Discord.
