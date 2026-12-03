@@ -402,11 +402,11 @@ main section[id]{scroll-margin-top:84px}
     <ol class="howto">
       <li>Download <code>SoWCE_Setup</code> from the <a href="../download/">download page</a>, add it as a Non-Steam Game in Steam (or run it in Heroic / Wine), force Proton, and click <b>Install</b>.</li>
       <li><b>Steam copy:</b> Click <b>Copy Steam launch option</b> in the setup, paste it into Shadow of War &gt; Properties &gt; Launch Options, and press Play normally.</li>
-      <li><b>GOG copy (Heroic / Lutris):</b> Heroic native and Flatpak GOG installs are auto-detected. Set Heroic's Alternative EXE (or Lutris's Executable) to <code>x64/sowframework/sowce_boot.exe</code>, pick Proton or GE-Proton, and launch.</li>
+      <li><b>GOG copy (Heroic / Lutris):</b> Heroic native, Flatpak, and microSD / external drive GOG installs are auto-detected, with separate Steam and Heroic GOG save prefixes. Click <b>Copy launcher path</b> in the setup, paste it into Heroic's Alternative EXE (or Lutris's Executable), pick Proton or GE-Proton, and launch.</li>
       <li>Press <b>TAB</b> or <b>F9</b> in game to open the mod menu (adjust <code>Settings &gt; Scale</code> if you want a smaller layout on Steam Deck's 1280&times;800 screen).</li>
     </ol>
     <div class="faq wn-faq">
-      <details class="qa"><summary>What was fixed for Linux &amp; Proton?</summary><p>Eliminated the boot crash against Steam's VC++ 2015 runtime in fresh Proton prefixes, removed missing Windows-only DLL imports, embedded precompiled <code>OPT3</code> DXBC shaders for PostFX Manager, PostFX Enhancer, and the Piece Picker (no <code>vkd3d-shader</code> errors or startup stalls), and fixed Wine render-thread stalls and VRAM budget detection.</p></details>
+      <details class="qa"><summary>What was fixed for Linux &amp; Proton?</summary><p>Eliminated non-essential static PE imports (<code>d3dcompiler_47.dll</code>, Media Foundation, WinRT, <code>userenv.dll</code>, and <code>d3d12.dll</code>) so <code>sowframework.dll</code> loads cleanly under Heroic GE-Proton 11+ and minimal Wine prefixes; fixed the boot crash against Steam's VC++ 2015 runtime; embedded precompiled DXBC shaders for Dear ImGui, PostFX Manager, PostFX Enhancer, and the Piece Picker; separated Steam and Heroic GOG save prefixes on Linux; and fixed Wine render-thread stalls and VRAM budget detection.</p></details>
       <details class="qa"><summary>Updates &amp; sending feedback</summary><p>Auto-updates stay off under Wine — grab newer builds from this site and run the setup again. If you hit an issue on Linux or Steam Deck, click <b>Report a problem</b> in the setup (saves to your Linux desktop) and share the zip on Discord.</p></details>
     </div>
   </div>
