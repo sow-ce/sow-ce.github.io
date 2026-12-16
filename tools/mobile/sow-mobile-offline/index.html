@@ -417,7 +417,7 @@ html.harvest{
   <h1>Shadow of War Mobile Offline Patcher</h1>
   <p class="tl-lead">Brings back the Shadow of War phone game, offline since its servers shut down in 2019, to play in BlueStacks on your PC.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Windows 10 and 11</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>BlueStacks 5</li></ul>
-  <p class="tl-meta">Version 2.0.2 &middot; 15 December 2026 &middot; 17.5 MB &middot; Shadow of War Mobile 1.8.3 &middot; 4 downloads</p>
+  <p class="tl-meta">Version 2.1 &middot; 16 December 2026 &middot; 17.5 MB &middot; Shadow of War Mobile 1.8.3</p>
   <div class="tl-shots">
     <figure><a href="hub.jpg" target="_blank" rel="noopener"><img src="hub.jpg" alt="The main hub of Shadow of War Mobile running in the kit, with the Events, Arena, Stronghold and Campaign buildings." loading="lazy" decoding="async"></a><figcaption>The main hub</figcaption></figure>
     <figure><a href="level.jpg" target="_blank" rel="noopener"><img src="level.jpg" alt="Talion on a mountain path in the first level, an orc waiting ahead, saying he must cross the Shadow Mountains to reach Shelob." loading="lazy" decoding="async"></a><figcaption>The campaign&#x27;s first level</figcaption></figure>
@@ -428,7 +428,7 @@ html.harvest{
     <p>The patcher doesn&#x27;t contain the game. You download the original game file yourself, drop it on the patcher&#x27;s window and press PATCH. A patched copy appears next to your file, ready to drag into BlueStacks. Your account and progress stay on your PC.</p>
     <p>This build has the full campaign in five regions, Lithlad included, with the Warlords and the Fighting Pits against computer opponents. The Palantir works, new champions such as Sauron and a Graug join the roster, the Stronghold has an Orc Forge for making your own orcs, and the store is free.</p>
   </div>
-  <figure class="tl-window"><a href="patcher_window.png" target="_blank" rel="noopener"><img src="patcher_window.png" alt="The patcher&#x27;s window right after patching: the game file chosen, the PATCH button, the message naming the patched file next to it, and the Start server button below." loading="lazy" decoding="async"></a><figcaption>The patcher, right after patching.</figcaption></figure>
+  <figure class="tl-window"><a href="patcher_window.png" target="_blank" rel="noopener"><img src="patcher_window.png" alt="The patcher&#x27;s window right after patching: the game file chosen, the PATCH button, the message naming the patched file next to it, the Start server button below, and the button that brings over saves from an older patcher folder." loading="lazy" decoding="async"></a><figcaption>The patcher, right after patching.</figcaption></figure>
   <section class="tl-dl" id="download" aria-labelledby="dl-head">
     <h2 id="dl-head">Download</h2>
     <ul class="tl-risks">
@@ -436,8 +436,8 @@ html.harvest{
       <li>You download the game file yourself from a site this project doesn&#x27;t run. The patcher checks the file and refuses anything that isn&#x27;t the original.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games, IUGO or Middle-earth Enterprises.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-sow-mobile-offline-v2.0.2/SOWCE_SoWMobile_v2.0.2.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of War Mobile Offline Patcher 2.0.2</span></a>
-    <p class="tl-file">SOWCE_SoWMobile_v2.0.2.zip &middot; 17.5 MB<br>SHA-256 836f32664cb6bee8c6957679f8aaaa943889b0afcadc006b7197ce35ad42a31e</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-sow-mobile-offline-v2.1/SOWCE_SoWMobile_v2.1.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of War Mobile Offline Patcher 2.1</span></a>
+    <p class="tl-file">SOWCE_SoWMobile_v2.1.zip &middot; 17.5 MB<br>SHA-256 ece952a154d612429a810ceed947706958589f44b565a3a919abda1bdc386646</p>
     <p class="tl-terms">The <a href="../../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -452,15 +452,23 @@ html.harvest{
   <h2 id="know">Good to know</h2>
   <ul class="tl-points">
     <li>Each time you play, open the patcher and press &quot;Start server&quot; first. Closing the patcher stops the server.</li>
-    <li>Patch and play on the same PC. The patched game only connects to the server of the patcher that made it.</li>
+    <li>Your progress and your PC&#x27;s game keys are kept outside the patcher folder, in %LOCALAPPDATA%\SoWMobileOffline. Every copy of the patcher on your PC uses them, so a newer or re-downloaded patcher keeps your saves, and deleting a patcher folder deletes nothing you need.</li>
+    <li>Coming from a patcher older than 2.1 in another folder? Press &quot;Bring over saves from an older patcher folder&quot; and choose that folder. It copies its keys and saves and changes nothing in it.</li>
+    <li>If the game says &quot;NETWORK ERROR tls 9984&quot;, it was patched with other keys than the patcher you&#x27;re running: on another PC, or by an older patcher in another folder. Bring that folder&#x27;s saves over with the button above, or patch the game again and reinstall it.</li>
+    <li>To play on another PC, copy the SoWMobileOffline folder to the same place on that PC.</li>
     <li>Only version 1.8.3.53965 of the game is accepted. Another version, or a file that was changed in any way, is refused before anything is made.</li>
     <li>Tested on BlueStacks 5 with both Android 9 (Pie 64-bit) and Android 7 (Nougat 32-bit). If the game won&#x27;t install or start on your BlueStacks, add a Nougat 32-bit instance in BlueStacks&#x27; Multi-Instance Manager and install it there.</li>
-    <li>Your progress is kept by the patcher&#x27;s server in its server\data folder. The Control Panel button opens a page where you can back up and restore your save.</li>
+    <li>The Control Panel button opens a page where you can back up and restore your save.</li>
     <li>The server uses ports 80 and 443 on your PC. If another program already holds one of them, the patcher tells you which.</li>
-    <li>Python comes with the patcher, so there is nothing else to install. To update, unzip a newer version over the same folder: your progress and keys stay.</li>
+    <li>Python comes with the patcher, so there is nothing else to install. To update, unzip a newer version anywhere: your progress and keys stay.</li>
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 2.1 &middot; 16 December 2026</h3>
+    <h4>Added</h4>
+    <ul><li>A &quot;Bring over saves from an older patcher folder&quot; button, for a game patched by an older patcher unzipped somewhere else.</li></ul>
+    <h4>Changed</h4>
+    <ul><li>Your progress and your PC&#x27;s game keys now live in %LOCALAPPDATA%\SoWMobileOffline instead of the patcher folder, so every copy of the patcher on your PC shares them. A game patched from one folder now plays against the server of any other, where before it stopped with &quot;NETWORK ERROR tls 9984&quot;. The first start of 2.1 copies them over from its own folder; nothing is deleted.</li></ul>
     <h3>Version 2.0.2 &middot; 15 December 2026</h3>
     <h4>Fixed</h4>
     <ul><li>The game server is stricter about who it answers: a request counts as yours only when it carries your game&#x27;s own sign-in.</li></ul>
