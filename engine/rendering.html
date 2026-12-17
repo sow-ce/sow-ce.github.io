@@ -819,7 +819,7 @@ Each volume names component objects in its own layer:</p>
 <tr>
 <td>HDRSettingsComponent</td>
 <td>0x1FCBEB8</td>
-<td><code>ExposureAdj</code>, <code>Contrast</code>, <code>Saturation</code>, <code>BloomWeight</code>, <code>BloomThreshold</code>, <code>HDRMax</code>, <code>HDRGreyMin/Max</code>, <code>RelativeLightScaleWorld/FX</code>, <code>DynamicAmbientScalar</code>, <code>RadialBlur*</code>, each with a <code>Use*Override</code> flag and an <code>_HDRTV</code> twin for HDR displays</td>
+<td><code>ExposureAdj</code>, <code>Contrast</code>, <code>Saturation</code>, <code>BloomWeight</code>, <code>BloomThreshold</code>, <code>HDRMax</code>, <code>HDRGreyMin/Max</code>, <code>RelativeLightScaleWorld/FX</code>, <code>DynamicAmbientScalar</code>, <code>RadialBlur*</code>, each with an <code>_HDRTV</code> twin for HDR displays and a <code>Use*Override</code> flag that makes the HDR display path read the twin (an SDR display always reads the plain property)</td>
 </tr>
 <tr>
 <td>FogSettingsComponent</td>
@@ -899,6 +899,176 @@ live each frame (0x2B182C, default 0), and on a tie the current winner stays. Th
 0x2B2CF0). The top volume's <code>WeatherContext</code> goes to the weather manager (0x7DC5C4 / 0x7DC4A0).</p>
 <p>The look therefore follows the camera, not the player: in one live check the query point was 3.8 m
 behind and 2.4 m above Talion.</p>
+<h3 id="how-a-property-is-found">How a property is found</h3>
+<p>Every getter starts at 0x25180C(record, &amp;hash). When the record header's byte <code>+1</code> has bit 0x01 set, the descriptor run
+itself is sorted by hash and is binary-searched; otherwise 0x251BD0(run, &amp;hash, count) binary-searches a <strong>sorted index
+embedded in the run</strong>: entry k holds the k-th smallest hash at <code>+4</code>, k at <code>+8</code>, and at <code>+9</code> the index of the entry
+that carries that hash. In 123 of 123 loaded atmosphere records the index was consistent. Header bit 0x10 marks a native
+struct record, which reads through 0x5DA0FC instead.</p>
+<table>
+<thead>
+<tr>
+<th>offset</th>
+<th>type</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+0x00</code></td>
+<td>u32</td>
+<td>the property's name hash</td>
+</tr>
+<tr>
+<td><code>+0x04</code></td>
+<td>u32</td>
+<td>sorted index: the k-th smallest hash</td>
+</tr>
+<tr>
+<td><code>+0x08</code></td>
+<td>u8</td>
+<td>sorted index: k</td>
+</tr>
+<tr>
+<td><code>+0x09</code></td>
+<td>u8</td>
+<td>sorted index: the entry holding that hash</td>
+</tr>
+<tr>
+<td><code>+0x0A</code></td>
+<td>u8</td>
+<td>type, low 6 bits: 1 bool, 2 float, 3 integer (ARGB colors too), 4 string pointer, 8 vector pointer</td>
+</tr>
+<tr>
+<td><code>+0x0C</code></td>
+<td>u16</td>
+<td>element count</td>
+</tr>
+<tr>
+<td><code>+0x0E</code></td>
+<td>u16</td>
+<td>link</td>
+</tr>
+</tbody>
+</table>
+<p>A value sits in cell <code>instance + (link + element) * 8</code>. A bool is bit <code>link &amp; 31</code> of cell <code>link &gt;&gt; 5</code>, so bool links and
+value links are separate numberings (in one light record, <code>Enabled</code> is bit 1 and <code>IgnoreDirection</code> bit 0 of cell 0,
+while <code>Intensity</code> is cell 2). A vector cell points at three floats. The getters: float 0x1154838(record, hash, default
+in xmm2), bool 0x1157114(record, &amp;hash, -, &amp;default), integer 0x115241C(record, hash, default), color
+0x52C310(out, record, hash, &amp;default), vector 0x11524BC(out, record, hash, &amp;default), string 0x1152454(record, hash,
+default). The property record header is 0x28 bytes: <code>+0</code> field count (u8), <code>+1</code> tag 0x0A, <code>+4</code> 0xA8450FF1, <code>+8</code> the
+descriptor run, <code>+0x10</code> the instance, <code>+0x18</code> and <code>+0x20</code> two pointers every record of the database shares.</p>
+<p><strong>A record answers only for the properties it carries.</strong> Any other property reads the getter's default, so no write
+to a record's cells can give a component a property its author left out: the record itself has to change. The volume's
+vf39 0x2B10D8 passes <code>[component+0x50]</code> to the state's update on every call, so a component pointed at another record
+with the same header layout takes it from the next frame. A copy of a record with extra descriptors and a rebuilt
+sorted index reads back correctly through every getter (emulating the getters on such copies of the three Wraith World
+records: every property, kept and added, returned its value). The component's destructor chain (0x1B4FA38, 0x4DCE6C,
+0x4DCFA8, 0x4DD18C) never reads <code>+0x50</code>.</p>
+<p>Each state moves toward the winning volume's values by the transition factor every frame, <code>state += (value - state) * t</code>
+(HDR 0x2B2CF0, fog 0x2B4698, light 0x2B4E64). The light keeps the smaller of <code>Intensity</code> and <code>IntensityLow</code>. HDR's
+<code>HDRMax</code>, <code>HDRGreyMin</code> and <code>HDRGreyMax</code> are scaled by a lux factor while <code>UseKLux</code> is on.</p>
+<p>What an absent property reads:</p>
+<table>
+<thead>
+<tr>
+<th>component</th>
+<th>defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light</td>
+<td><code>Enabled</code> 0, <code>IgnoreDirection</code> 0, <code>Intensity</code> and <code>IntensityLow</code> 60000, <code>DiffuseColor</code> and <code>SpecularColor</code> 0xFF000000 (black), <code>ShadowOpacity</code> 1</td>
+</tr>
+<tr>
+<td>Fog</td>
+<td><code>Rayleigh_MaxHeight</code> 800000, <code>Rayleigh_Scale</code> 0.8, <code>Mie_MaxHeight</code> 120000, <code>Mie_Scale</code> 10, <code>Mie_ScatterDirection</code> 0.75, <code>Mie_MaxBrightness</code> 0.5, <code>Mie_MaxDensity</code> 1, <code>Mie_MinScale</code> 0, <code>Mie_MinValue</code> 0, <code>SkyMaxHeight</code> 800000, <code>SkyExtinction</code> 0.5, <code>SkyExtinctionDensity</code> 5000, <code>SkyColor</code> 0xFFFFFFFF, <code>SunIntensity</code> 60000</td>
+</tr>
+<tr>
+<td>HDR</td>
+<td><code>BloomWeight</code> 1, <code>BloomThreshold</code> 10000, <code>BloomMax</code> 1000, <code>RelativeLightScale</code>, <code>RelativeLightScaleWorld</code> and <code>RelativeLightScaleFX</code> 1, <code>DynamicAmbientScalar</code> and <code>DynamicAmbientRange</code> 1, <code>UseKLux</code> 1, <code>ExposureAdjustSpeed</code> 0.5, <code>BlowOutWeight</code> 0.1, <code>BlowOutThreshold</code> 1, <code>Contrast</code> 1.5, <code>Saturation</code> 1, <code>HDRMax</code> 10, <code>HDRGreyMin</code> 0.1, <code>HDRGreyMax</code> 0.4, <code>ExposureAdj</code> 0, <code>RadialBlurEnabled</code> 0, <code>RadialBlurDensity</code> 0.5, <code>RadialBlurWeight</code> 1, <code>RadialBlurDecay</code> 0.95, <code>RadialBlurThreshold</code> 10000, <code>RadialBlurScreenSpace</code> 0, <code>UseRadialBlurPosition</code> 1, <code>FalloffValue</code> 1, <code>FalloffStartDist</code> 0, <code>FalloffEndDist</code> 10000</td>
+</tr>
+</tbody>
+</table>
+<p>Three of those names appear in no shipped record and were hashed from the accessors' strings: <code>Mie_MaxDensity</code>
+0x0F30D459, <code>BlowOutWeight</code> 0xA597C814, <code>BlowOutThreshold</code> 0xE38EA377. The unnamed hash 0x1BDAA224 is
+<code>UseBloomMaxOverride</code>.</p>
+<h3 id="the-wraith-world-s-atmosphere">The Wraith World's atmosphere</h3>
+<p>Wraith vision's world look comes from seven volumes in the always-resident section
+<code>worlds\retail\shared\wraith\lightingwraith</code>, a runtime context with no name table. A volume's name is the <code>char*</code> at
+<code>[volume+0x40]</code>. <code>Client/VisionMode/VM_Wraith</code>, which <code>PC_WraithPing</code> uses, enables <code>WraithAtmo</code>.</p>
+<table>
+<thead>
+<tr>
+<th>volume</th>
+<th>Priority</th>
+<th>Timer</th>
+<th>components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WraithAtmo</code></td>
+<td>42</td>
+<td>UI</td>
+<td><code>WA_OLC</code> light: <code>Intensity</code> 0, <code>IgnoreDirection</code> 1, no colors; <code>WA_FSC</code> fog: <code>SunColor</code> #4B7696, <code>SunIntensity</code> 1200, <code>Mie_Scale</code> 40, <code>Mie_MinScale</code> 1000, <code>Mie_MinValue</code> 0.2, <code>Mie_MaxBrightness</code> 0.1; <code>WA_HDR</code>: <code>RelativeLightScaleFX</code> 3000, <code>ExposureAdjustSpeed</code> 2, <code>HDRGreyMin</code> and <code>HDRGreyMax</code> 1, <code>RadialBlurDensity</code> 0.95</td>
+</tr>
+<tr>
+<td><code>PresentationWraithAtmo</code></td>
+<td>41</td>
+<td>UI</td>
+<td>the same three component objects</td>
+</tr>
+<tr>
+<td><code>PresentationWraithAtmoQuick</code></td>
+<td>41</td>
+<td>UI</td>
+<td><code>PWA_FSC</code>: <code>Mie_Scale</code> 1000, <code>Mie_MaxHeight</code> 12000, <code>SunIntensity</code> 400; <code>PWA_HDR</code>, a separate object on <code>WA_HDR</code>'s record; <code>WA_OLC</code></td>
+</tr>
+<tr>
+<td><code>CinemaWraithAtmo</code></td>
+<td>100</td>
+<td>Cinematic</td>
+<td><code>CWA_FSC</code>: <code>SunColor</code> #334F5E, <code>Mie_Scale</code> 3000, <code>SunIntensity</code> 400; <code>CWA_HDR</code>: <code>RelativeLightScale</code> 500, screen-space radial blur; <code>WA_OLC</code></td>
+</tr>
+<tr>
+<td><code>CinemaWraithAltAtmo</code></td>
+<td>100</td>
+<td>Cinematic</td>
+<td><code>CWAlt_FSC</code>: as <code>CWA_FSC</code> with <code>Mie_MaxHeight</code> 80000, <code>SunIntensity</code> 200; <code>CWAlt_HDR</code>: <code>BloomThreshold</code> 100, <code>BloomMax</code> 5000; <code>WA_OLC</code></td>
+</tr>
+<tr>
+<td><code>CinemaNazgulWraithAtmo</code></td>
+<td>99</td>
+<td>-</td>
+<td><code>CNWA_OLC</code>: <code>Intensity</code> and <code>IntensityLow</code> 10000, <code>DiffuseColor</code> #84C6B9, <code>SpecularColor</code> #8BC2BC, <code>ShadowOpacity</code> 0.6; <code>CNWA_FSC</code>: <code>SunColor</code> #578E69, <code>SunIntensity</code> 2000, <code>Mie_Scale</code> 20; <code>CNWA_HDRSC</code>: <code>UseKLux</code> 0, <code>ExposureAdj</code> 1.5, <code>HDRMax</code> 8000, <code>HDRGreyMin</code> and <code>HDRGreyMax</code> 4000, <code>RelativeLightScaleWorld</code> 10000, <code>RelativeLightScaleFX</code> 4000, <code>BloomWeight</code> 1.5, radial blur on</td>
+</tr>
+<tr>
+<td><code>CinemaNazgulWraithIndoorAtmo</code></td>
+<td>99</td>
+<td>-</td>
+<td><code>CNWIA_OLC</code>: no light; its fog and HDR records are <code>CinemaNazgulWraithAtmo</code>'s</td>
+</tr>
+</tbody>
+</table>
+<p><code>WA_OLC</code> is one object referenced by five volumes. Six of the seven volumes carry no light, and <strong>the stock Wraith
+World is dark because <code>WA_OLC</code> has an intensity of 0 and no color properties</strong>: an absent <code>DiffuseColor</code> reads black
+(0x2B4FB3). The cinematic <code>Client/VisionMode</code> records (<code>VM_Cinema_*</code>, <code>VM_Presentation_*</code>, <code>VM_Nazgul_Wraith</code>) select
+the priority 99 and 100 volumes, which win over <code>WraithAtmo</code>'s 42; they also differ from <code>VM_Wraith</code> in
+<code>ApplyDifficultyRenderIds</code> (false), <code>RenderIDMaxDistace</code> (-1 against 12000), <code>AffectResurrectionTowers</code>, <code>FXSetup</code>
+(none) and their ramp times. <code>VM_Wraith</code>'s <code>RampInDuration</code> and <code>RampOutDuration</code> are 1.0 each, read when the mode ramps
+in.</p>
+<p>Directions in these records are three angles in radians, not vectors: <code>WA_OLC</code> (1.5708, 0, 0), <code>CNWA_OLC</code> (0.6458,
+0.3491, 0), and the fog's <code>SunDirection</code> (0.5236, 3.1416, 0).</p>
+<p>The swirling sky is <code>fx\weather\clouds\rushingcloudlayer_ping.mat</code> in the same section: <code>k_cAmbientLightColor</code> (0.169,
+0.216, 0.235), <code>k_cDirLightColor</code> (0.286, 0.388, 0.396), <code>k_fDirLightMul</code> 15, <code>k_fLightingIntensity</code> 1,
+<code>k_fLightingSaturation</code> 1, <code>k_fThickness</code> 200000, <code>k_fFogDistMul</code> 1, <code>k_fDensity</code> 4, the pan speeds
+<code>k_fPanDiffuseNormal1U / 1V / 2U / 2V</code> (-0.05, -0.02, -0.1, 0.02) and the tilings <code>k_fScaleDiffuseNormal1U / 1V / 2U /
+2V</code> (1, 5, 1, 4), over <code>ubersandwalldif_d</code>, <code>cloudlayer_m</code> and <code>heat_distort01a_tile_n</code>. The effects
+<code>vm_interactiveobjects_in</code>, <code>_loop</code> and <code>_out.fxp</code> are material controllers that fade the cloud layer's <code>k_fDensity</code>
+(0 to 4 in, 3 to 0 out), the sky dome's <code>Opacity</code> (<code>wraith_skydome.mat</code>) and the interactive objects' overlay glows as
+wraith vision ramps.</p>
 <h3 id="color-grading">Color grading</h3>
 <p>The post-processing pass 0x339D6C binds two color-grading 3D LUTs (<code>tColorGrade3DLUT1/2</code>) only
 while a ColorGradingComponent is active. Its view settings hold the two LUT textures at
@@ -986,9 +1156,19 @@ onto each dome through its own mesh's texture coordinates.</p>
 amplitude.</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
-<li>How the atlas is divided: whether the four cascades and the light shadows have fixed tiles of the
+<li>What <code>BlowOutWeight</code> / <code>BlowOutThreshold</code> and <code>FalloffValue</code> / <code>FalloffStartDist</code> / <code>FalloffEndDist</code> change on
+  screen: the HDR state reads all five. Stepping each on an active volume and comparing frames would settle it.</li>
+<li>Which axes the three direction angles are. The shipped values read as (pitch, heading, roll), the stock light's
+  first angle a quarter turn (1.5708); turning one angle at a time on a lit volume would settle it.</li>
+<li>
+<p>What <code>RadialBlurRenderIdMin</code> / <code>RadialBlurRenderIdMax</code> default to (the integer getter is called with 1) and how they
+  filter the radial blur by render ID (the cinematic volumes use 253 - 254 and 0 - 255).</p>
+</li>
+<li>
+<p>How the atlas is divided: whether the four cascades and the light shadows have fixed tiles of the
   12,288 square, and how the sparse shadow tree and the screen-tile shadow classes divide the work.
-  Reading the viewports the shadow pass sets per cascade would settle the first part.</li>
+  Reading the viewports the shadow pass sets per cascade would settle the first part.</p>
+</li>
 <li>What 0x1CC753C, the child of the shadow pass that draws with the scene color bound, renders before
   the lighting (emissive or sky geometry are candidates).</li>
 <li>What the "center lit" set is (<code>k_nCenterLitCount</code>, <code>k_nCenterLitID</code>, <code>CenterLitBuffer</code>; the ID
