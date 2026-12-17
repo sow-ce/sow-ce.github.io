@@ -1341,8 +1341,15 @@ read, and 74 of 75 named records agree: for example, <code>Skin_Eye_Warpaint_Hai
 <code>Metal_Leather_FactionCloth_Trim</code> 5, 6, 12, 9, while <code>Skin_Eye_Warpaint_Metal</code> reads Hair on A. Only
 skin layouts map a channel to Tattoo: 5 of the 76 (the orc body, the Machine bodies, two Easterling and
 the Gondorian heads; 14 pieces in all).</p>
-<p>The writer 0x36B430 walks the visual's 23 pieces. For each piece with a <code>Tint</code>, it finds or creates the
-tint entry (0x4C3634), and for each channel below 16 (0x2EAD20), 0x2EAF10 -&gt; 0x2EAFF4 writes the layer.
+<p>The writer 0x36B430 first empties the base entries: 0x6F8418 releases the handle (0x4C7464) and frees
+(0x4C39A8) every tint-owner entry whose design is 0, and keeps the entries keyed by a design. It then
+walks the visual's 23 pieces. For each piece with a <code>Tint</code>, 0x4C3634 returns the entry keyed by the
+slot's design when one exists, else the base entry for that <code>Tint</code>; only when neither exists does it
+create a base entry and paint it: for each channel below 16 (0x2EAD20), 0x2EAF10 -&gt; 0x2EAFF4 writes the
+layer. Each run therefore repaints every base entry from the current palette and leaves design-keyed
+entries as they are. The engine's whole-visual recolor 0x755474 checks that the visual is built
+(<code>+0xB2</code>), calls 0x36B430 on the visual's tint owner, and then re-applies the visual's material
+overrides (0x57AF5C) when it lists any.
 When the palette entry's alpha is 0xFF, the layer gets amount 1.0 and color (R, G, B) / 255
 (<code>SetParamVector</code>, handle slot 7); otherwise it gets amount 0.0 and no color record. The head gate
 0x2EAF10 (59 instructions) gates palette entries 3 and 4 only: on the head (slot 1), it gates the
@@ -1357,6 +1364,23 @@ designs <code>AD_Warg_Armor_Chest</code> and <code>AD_Warg_Rare_Armor_Chest</cod
 paints caragor armor: on 5 of 5 armored caragors, layer A holds <code>AA4425</code> on enemies and <code>5A8FAA</code> on
 allies, entry 4 of the lists (<code>Orc_Warpaint_Red</code> / <code>_Blue</code>). An orc ally's colors do not come from this
 writer but from his tint items (see below).</p>
+<p>The rows are rolled by the equip's color pass 0x4C3F58. It copies the 17-entry palette, takes the
+design's <code>PlayerFollowerColorOverrides</code> when the visual's byte <code>+0xB1</code> is set and its
+<code>SauronFollowerColorOverrides</code> otherwise, and for each row (an <code>Inventory/Flair/Color</code>: a <code>ColorType</code>
+below 17 and a <code>ColorRecord</code>) picks one entry of the linked <code>Model/SimpleModelColorSetup.Entries</code> by
+<code>_StructuresSimpleModelColorEntry.SelectionWeight</code> (0x1B3F88, a weighted reservoir pick in which a null
+element counts with the default weight 1.0). The list walk takes its length from the record's own
+descriptor (iterator 0x2775C0: cells at instance + link x 8, count at descriptor <code>+0x0C</code>; element fetch
+0x4D6A70 with no other bound). A design whose two lists are empty yields no rows, the pass returns
+false, and no design-keyed entry is made: its pieces draw from the base entry, the palette. Of the 1,357
+designs, 855 carry rows; of the 194 named after orc armor sets, five do (<code>AD_Machine_Body</code>,
+<code>AD_Machine_BodyLOD</code>, <code>AD_Regal_Quiver</code> and the two caragor designs).</p>
+<p>The armor equip 0x4C61BC is reached from the loot component's vf3 0x40000C, which takes an item's
+design from <code>+0x50</code> when it is set and from <code>+0x48</code> otherwise. It changes a cell only when the cell
+holds a piece other than the one the design gives for the body type; it then sets the piece and the
+design cell (0x4C62EC) and runs the color pass. The pause menu's equipped-gear refresh (0x4010D8, which
+references <code>EquippedChallengeGear</code>) re-applies the player's equipped items this way, through the
+equip-delta routine 0x40136C.</p>
 <p>The tint owner <code>[visual+0xC0]</code> holds the character's SimpleModel at <code>+0x08</code> and a vector of 0x18-byte
 entries at <code>+0x18 / +0x20</code>: <code>{SimpleModelTint, design (0 = base), handle}</code>. An entry whose design is
 the slot's design wins over the base entry. Pieces that share a <code>SimpleModelTint</code> share one store, and
