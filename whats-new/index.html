@@ -381,17 +381,183 @@ main section[id]{scroll-margin-top:84px}
 <main>
 <div class="wrap wn-intro">
   <h1>What's new in SoW:CE</h1>
-  <p class="wn-date">Build of 3 December 2026</p>
-  <p class="wn-lead">Quick-start guides for Linux / Steam Deck testing and this build's major features.</p>
+  <p class="wn-date">Build of 17 December 2026</p>
+  <p class="wn-lead">Quick-start guides for this build's major features, then the guides from earlier builds.</p>
   <ul class="wn-jump">
+    <li><a href="#killcam">Arrow Kill Cam</a></li>
+    <li><a href="#palette">Faction Palette</a></li>
+    <li><a href="#wraith">Wraith Look</a></li>
+    <li><a href="#mixmatch">Mix &amp; Match</a></li>
+    <li><a href="#aggression">Enemy Aggression</a></li>
+    <li><a href="#squads">Squad control</a></li>
+    <li><a href="#copies">Steam, GOG &amp; Microsoft Store</a></li>
+  </ul>
+  <ul class="wn-jump">
+    <li><a href="#mordor">Shadow of Mordor content</a></li>
     <li><a href="#linux">Linux &amp; Steam Deck</a></li>
     <li><a href="#mods">Drop-in mods</a></li>
     <li><a href="#wings">Wings &amp; flight</a></li>
     <li><a href="#outposts">The Outpost War</a></li>
-    <li><a href="#mordor">Shadow of Mordor content</a></li>
   </ul>
   <p class="wn-more">Full change list in <a href="../#changelog">patch notes</a> &middot; <a href="../download/">Download SoW:CE</a></p>
 </div>
+
+<section class="section" id="killcam" aria-labelledby="killcam-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="killcam-title">Arrow Kill Cam &amp; the sniper bow</h2>
+      <p class="sec-lead">Every bow kill in slow motion behind your arrow, a scope that zooms to 16x, and arrows that reach as far as you can see.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b> and open <code>Combat &gt; Projectiles</code>.</li>
+      <li>Switch on <b>Arrow Kill Cam</b>. Every bow kill now plays in slow motion, with the camera riding your arrow to the hit and following the body as it falls.</li>
+      <li>Aim with the right mouse button and roll the mouse wheel to zoom up to 16x. Hold the aim still on something far away and the view moves out toward it, so the game draws the orcs there.</li>
+      <li>Switch on <b>More orcs nearby</b>, just under it, for targets at long range.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Changing how it plays</summary><p>The Arrow Kill Cam's fold holds <b>Plays on</b> (every bow kill, every kill, head shots or the last enemy of a group), <b>Slow motion</b>, <b>Length</b>, <b>Arrow speed</b> and a <b>Cooldown</b> between kill cams. The defaults are the tuned play, so nothing there needs changing.</p></details>
+      <details class="qa"><summary>Rapid Fire Bow and Persistent Arrows</summary><p>Both are in <code>Combat &gt; Projectiles</code> too. With <b>Rapid Fire Bow</b> on, hold Aim, then hold Fire, and arrows stream out of the bow at full draw until you let go, as many each second as <b>Arrows per second</b> says. <b>Persistent Arrows</b> keeps arrows and thrown spears stuck where they hit.</p></details>
+      <details class="qa"><summary>How it works with the other bow and camera options</summary><p>First Person keeps its own lens, so the scope doesn't zoom while it's on. Movie Mode's camera wins while it runs. With <code>Wraith &gt; Aimbot</code> on, the Aimbot's own range settings are used. Rapid Fire Bow's stream never starts a kill cam.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="palette" aria-labelledby="palette-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="palette-title">Faction Palette</h2>
+      <p class="sec-lead">Your side in the Nazgul's green or Celebrimbor's blue, everywhere it shows.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b> and open <code>Visuals &gt; Faction Palette</code>.</li>
+      <li>Pick a <b>Look</b>: <b>Nazgul green, always</b>, <b>Nazgul green from Act 4 (story)</b> or <b>Celebrimbor blue, always</b>. <b>Game's own</b> puts everything back.</li>
+      <li>Tick the parts you want it on: <b>The brand</b>, <b>Wraith effects</b>, <b>Your army</b>, <b>HUD colour</b>, <b>The world map and rings</b> and <b>Wraith World</b>.</li>
+      <li>Under <b>Picked colours</b>, give your army's branded eyes and cloth any color, then press <b>Repaint the grunts here now</b> to see it on the orcs around you.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Banners, flags and towns</summary><p><b>Your fortresses' banners</b> recolors the banners of the forts you hold. Minas Ithil's Gondor flags, Lithlad's Easterling banners and the blue rugs and tarps in towns each have their own tick under it.</p></details>
+      <details class="qa"><summary>Every interface color</summary><p><b>Every interface colour</b> lists all 29 of the game's interface colors, each with its own live picker. Right-click a color to get the game's own back.</p></details>
+      <details class="qa"><summary>Does it change the game's files or my save?</summary><p>No. The game's own records change while it runs and go back when you switch it off. Nothing is patched or saved, so a restart is the game's own look.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="wraith" aria-labelledby="wraith-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="wraith-title">Wraith Look &amp; the wraith world</h2>
+      <p class="sec-lead">Talion's spectral look and the wraith world around him, live, in one place.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b> and open <code>Talion &gt; Appearance &gt; Wraith Look</code>.</li>
+      <li><b>Colour</b>: drag the color wheel. His spectral bow and arm, his arrows and the ghost double follow it.</li>
+      <li><b>Mode and world</b>: switch on <b>Wraith mode</b> to keep Talion a wraith through fights, executions and captain scenes.</li>
+      <li><b>Wraith world</b>: change its light, haze, tone, glow and clouds as you watch, or press <b>SURPRISE ME</b> for a new wraith world. Back and Forward step through what you've rolled.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Who the ghost is</summary><p><b>Ghost</b> picks which character Talion's wraith ghost is. It changes when the ghost is next built, so fast travel or reload a save after picking one.</p></details>
+      <details class="qa"><summary>Going back to the game's own look</summary><p>Right-click any control for the game's own value, or use the reset buttons to put the wraith world, or all of Wraith Look, back. Nothing is saved: after a restart the wraith looks are the game's own.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="mixmatch" aria-labelledby="mixmatch-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="mixmatch-title">Mix &amp; Match in Play As</h2>
+      <p class="sec-lead">Put a body together from 16 slots and keep it as your own skin.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b>, open <code>Talion &gt; Appearance</code> and apply a body under Play As. Talion is in the list too.</li>
+      <li>Scroll to <b>Customize parts (Mix &amp; Match)</b> and pick a part for any slot: head, eyes, hair, helmet, shoulders, chest, arms, hands, legs and more.</li>
+      <li><b>Roll All</b> or <b>Roll Core</b> rolls every slot you haven't protected.</li>
+      <li>Give the mix a name and press <b>Save to Native Skin Selection</b>. It shows up in the game's <code>Inventory &gt; Change Skin</code> screen, and the Inventory preview wears it.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Another character's head with Talion's armor</summary><p>Celebrimbor, Eltariel, Baranor, Serka, Annatar, the Dark Talion and more can wear Talion's own armor and cloak. <b>Unlock Talion's Inventory Armors</b> keeps the Inventory's armor working under their heads.</p></details>
+      <details class="qa"><summary>Parts made for other bodies</summary><p>Only parts made for the body you're wearing are listed at first. <b>Allow other bodies' parts</b> shows the rest, though a part stretched to another skeleton can warp.</p></details>
+      <details class="qa"><summary>How many skins can I keep?</summary><p>Up to 32, in up to four extra rows under the game's own eight.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="aggression" aria-labelledby="aggression-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="aggression-title">Enemy Aggression &amp; Creature Variants</h2>
+      <p class="sec-lead">How hard enemies come at you, and which beasts roam the wild.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b> and open <code>Combat &gt; Enemy Aggression</code>.</li>
+      <li>Pick a preset: <b>Gentle</b>, <b>Relentless</b>, <b>Swarm</b>, or <b>Aggressive Grunts</b> for that plugin's own values. <b>As shipped</b> puts the game's own fights back.</li>
+      <li>Fine-tune any group if you like: how many attack at once, how long they pause between turns, and how soon one that can't reach you gives way.</li>
+      <li>Open <code>Combat &gt; Creature Variants</code> and tick <b>Dire Caragors</b>, <b>Ghul Matrons</b> or <b>Elemental Graugs</b>.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Do I still need the Aggressive Grunts plugin?</summary><p>No. Its values are a preset here, set live through the game's own fight rules, with no patch.</p></details>
+      <details class="qa"><summary>Are my own beasts changed?</summary><p>No. Creature Variants changes wild beasts only. Talion's own branded Graugs, caragors and ghuls stay as they are.</p></details>
+      <details class="qa"><summary>Shadow Mount Any Beast</summary><p>Under Mounts and Beasts in <code>Combat &gt; Damage &amp; Skills</code>: Shadow Mount takes a graug, caragor or drake at full health, with no weakening or branding first. You still need the Shadow Mount skill, and the drake riding skill for drakes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="squads" aria-labelledby="squads-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="squads-title">Squad control</h2>
+      <p class="sec-lead">Spawn your own squads, give them a role and give them orders.</p>
+    </header>
+    <ol class="howto">
+      <li>Press <b>TAB</b>, open <code>Spawner &gt; Entities</code> and pick an orc, Olog or creature.</li>
+      <li>Choose its <b>Allegiance</b>: allied, allied and branded, or a hidden ambush that waits until you spring it.</li>
+      <li>Choose a <b>Squad Role</b>, like a bodyguard, a captain's gang or a loose mob, and spawn.</li>
+      <li>Use <b>Squad Commands</b>: <b>Follow Me</b>, <b>Hold Position</b>, <b>Attack Aimed Target</b>, <b>Attack Nearest Enemy</b>, <b>Dismiss</b>, or <b>Activate Ambush</b> to spring a hidden one.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>Brand marks in any color</summary><p><b>Auto Brand Marks (Allied Orcs)</b> gives your allied orcs a glowing brand mark and eyes in any color you pick, and puts them back when you switch it off.</p></details>
+      <details class="qa"><summary>Are captains affected?</summary><p>Dismiss, hidden ambushes and branding leave captains alone. Allied captains can join Attack, Follow and Hold when you include them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="copies" aria-labelledby="copies-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="copies-title">Steam, GOG &amp; Microsoft Store</h2>
+      <p class="sec-lead">One SoW:CE for every PC copy of the game, and Mod Loader plugins that follow you between them.</p>
+    </header>
+    <ol class="howto">
+      <li>Install a Mod Loader plugin the usual way: drop it on the game window, or put it in <code>x64\plugins</code>.</li>
+      <li>Open the <b>Mods</b> tab. The plugin's card says which copy of the game it was made for.</li>
+      <li>On the GOG or Microsoft Store copy, a plugin made for Steam is converted for your copy when it can be, and the converted copy loads from the next start.</li>
+      <li>A plugin that can't be converted is left out, with the reason on its card. You can switch it on anyway: if it breaks the game's code on your copy, SoW:CE puts the game's own code back so you can keep playing.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>What's new on GOG and the Microsoft Store?</summary><p>Everything in this update is on all three copies. The Microsoft Store copy also gets the Seraph wings' physics and wing trails, kills from the menu, the Army screen's details panel, the Spawner's filter and outpost take-overs, and Advance Day works there and on GOG. The GOG copy gets Shadow of Mordor content.</p></details>
+      <details class="qa"><summary>What's different on the Microsoft Store copy?</summary><p>Shadow of Mordor content needs the Steam or GOG copy, because Windows doesn't let any program outside the game read the Microsoft Store copy's files. A few icons drawn inside the game's own text and online looks stay off there. The Microsoft Store copy sold in Brazil (package 2.0.28.2) gets the save fix, with the rest of the menu off for now.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="mordor" aria-labelledby="mordor-title">
+  <div class="wrap narrow">
+    <header class="sec-head">
+      <h2 id="mordor-title">Shadow of Mordor content</h2>
+      <p class="sec-lead">Bring 250+ Shadow of Mordor armor pieces, weapons, sets, and named captains into Shadow of War — built locally from your own copy.</p>
+    </header>
+    <ol class="howto">
+      <li>Install SoW:CE into your <b>Steam</b> or <b>GOG</b> copy of Shadow of War (with Shadow of Mordor installed on the same PC).</li>
+      <li>Open <b>SoW-CE Tools</b> and toggle <b>Shadow of Mordor content</b> on under <b>Play with SoW:CE</b>.</li>
+      <li>Close Shadow of War, then click <b>Convert and install</b> in the Mordor Orc Library window (~2.5 GB free space on first run).</li>
+      <li>Launch with SoW:CE and right-click any captain on the Army screen &gt; <code>Armor &amp; body</code> to browse pieces marked <code>[Mordor]</code>.</li>
+    </ol>
+    <div class="faq wn-faq">
+      <details class="qa"><summary>What converts over?</summary><p>250+ armor, helmet, hair, and accessory pieces (including Black Captains), Mordor armor sets under Full set, Mordor weapons/shields/bows, flairs, color presets, and named captains in all 10 game languages.</p></details>
+      <details class="qa"><summary>Turning it off or freeing disk space</summary><p>Flip the switch off in SoW-CE Tools to disable it while keeping files, or remove it completely to reclaim space. Pieces stay local to your PC and are not visible to other players online.</p></details>
+      <details class="qa"><summary>Why not the Microsoft Store copy?</summary><p>The converter reads your copy of Shadow of War's own game files, and Windows doesn't let any program outside the game read the Microsoft Store copy's files.</p></details>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="linux" aria-labelledby="linux-title">
   <div class="wrap narrow">
@@ -466,25 +632,6 @@ main section[id]{scroll-margin-top:84px}
     <div class="faq wn-faq">
       <details class="qa"><summary>Mission cards &amp; Lithlad outposts</summary><p>Each outpost runs the game's native mission card with objective markers. Under <b>Fine-tune each part</b>, you can also enable Desolation of Mordor's five Lithlad outposts as campaign captain seats with colored territory shading.</p></details>
       <details class="qa"><summary>Does it affect saves?</summary><p>Yes — outposts, commanders, and territory changes save normally like standard gameplay. Unticking the master switch turns the mod off cleanly.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="mordor" aria-labelledby="mordor-title">
-  <div class="wrap narrow">
-    <header class="sec-head">
-      <h2 id="mordor-title">Shadow of Mordor content</h2>
-      <p class="sec-lead">Bring 250+ Shadow of Mordor armor pieces, weapons, sets, and named captains into Shadow of War — built locally from your own copy.</p>
-    </header>
-    <ol class="howto">
-      <li>Install SoW:CE into your <b>Steam</b> copy of Shadow of War (with Shadow of Mordor installed on the same PC).</li>
-      <li>Open <b>SoW-CE Tools</b> and toggle <b>Shadow of Mordor content</b> on under <b>Play with SoW:CE</b>.</li>
-      <li>Close Shadow of War, then click <b>Convert and install</b> in the Mordor Orc Library window (~2.5 GB free space on first run).</li>
-      <li>Launch with SoW:CE and right-click any captain on the Army screen &gt; <code>Armor &amp; body</code> to browse pieces marked <code>[Mordor]</code>.</li>
-    </ol>
-    <div class="faq wn-faq">
-      <details class="qa"><summary>What converts over?</summary><p>250+ armor, helmet, hair, and accessory pieces (including Black Captains), Mordor armor sets under Full set, Mordor weapons/shields/bows, flairs, color presets, and named captains in all 10 game languages.</p></details>
-      <details class="qa"><summary>Turning it off or freeing disk space</summary><p>Flip the switch off in SoW-CE Tools to disable it while keeping files, or remove it completely to reclaim space. Pieces stay local to your PC and are not visible to other players online. Steam Shadow of War only for now.</p></details>
     </div>
   </div>
 </section>
