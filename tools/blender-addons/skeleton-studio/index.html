@@ -417,7 +417,7 @@ html.harvest{
   <h1>Skeleton Studio</h1>
   <p class="tl-lead">A Blender add-on for editing Shadow of War skeletons, with a live link that shows each change on the character in the running game.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Blender 4.2 and newer</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam (live link)</li></ul>
-  <p class="tl-meta">Version 1.0 &middot; 24 November 2026 &middot; 0.1 MB &middot; Shadow of War 1.21 &middot; 22 downloads</p>
+  <p class="tl-meta">Version 1.1 &middot; 17 December 2026 &middot; 0.1 MB &middot; Shadow of War 1.21</p>
   <div class="tl-shots">
     <figure><a href="ingame_flipped.jpg" target="_blank" rel="noopener"><img src="ingame_flipped.jpg" alt="Talion in the game with his head turned upside down, an edit pushed live from Blender." loading="lazy" decoding="async"></a><figcaption>A Pose Mode edit, live in the running game</figcaption></figure>
   </div>
@@ -434,8 +434,8 @@ html.harvest{
       <li>The live link writes into the running game&#x27;s memory, so save your game first.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games or Monolith Productions.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-skeleton-studio-v1.0/SOWCE_SkeletonStudio_v1.0.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Skeleton Studio 1.0</span></a>
-    <p class="tl-file">SOWCE_SkeletonStudio_v1.0.zip &middot; 0.1 MB<br>SHA-256 d9888d78cf11fc27757980e7201257ac05db918b14ed49a6ae59f1a6213a3006</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-skeleton-studio-v1.1/SOWCE_SkeletonStudio_v1.1.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Skeleton Studio 1.1</span></a>
+    <p class="tl-file">SOWCE_SkeletonStudio_v1.1.zip &middot; 0.1 MB<br>SHA-256 bdffdca8f19cee4d9edbe2bf8097e80a3cfa20216299da9b419e6f06787fed5e</p>
     <p class="tl-terms">The <a href="../../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -461,6 +461,9 @@ html.harvest{
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 1.1 &middot; 17 December 2026</h3>
+    <h4>Fixed</h4>
+    <ul><li>Game meshes that carry two texture layouts, like character bodies, imported with the wrong one. Import Game Mesh picks the layout the mesh&#x27;s own texture uses now.</li><li>The live link could take an open menu for gameplay, or the other way round. It reads the game&#x27;s own menu stack now.</li></ul>
     <h3>Version 1.0 &middot; 24 November 2026</h3>
     <h4>Added</h4>
     <ul><li>Open, edit and export Shadow of War skeletons (.skel), on their own or inside .embb containers.</li><li>A live link to the running game (Steam, version 1.21) with Push Once, Live, Revert and What Drives It.</li><li>Shadow of Mordor skeletons as a reference to copy bone positions from.</li><li>Mirror, centre, spread, exact moves and turns, and edit patches you can share.</li></ul>
