@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-c4tM7suLfF+byB+17+I/k4R+X7jq65GsEZQwKwtIm8E='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-2zlcbiyet0wkRcnhYG8/DB35URLS0TDaNSB96T42/9M='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Captain cards - SoW:CE</title>
@@ -954,6 +954,19 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     return utf8(body.subarray(0, len));
   }
 
+  // The class by the game's own word: cards made before 2026-12-21 carry the class record's name ("Spearman", "OlogHai
+  // Infantry"). The first word found decides: framework sdk/sow_card_weapon_words.hpp ClassWord, the exchange's lib.js.
+  var CLASS_WORDS = [["Olog", "Olog-hai"], ["Spearman", "Hunter"], ["Hunter", "Hunter"], ["Archer", "Archer"], ["Defender", "Defender"],
+    ["Berserker", "Berserker"], ["Infantry", "Warrior"], ["Warrior", "Warrior"], ["Soldier", "Warrior"]];
+  function classWord(cls) {
+    var s = String(cls || "");
+    for (var i = 0; i < CLASS_WORDS.length; ++i) if (s.indexOf(CLASS_WORDS[i][0]) >= 0) return CLASS_WORDS[i][1];
+    return s.indexOf("DLC ") === 0 ? s.slice(4) : s;
+  }
+  // The weapon words of a card (2026-12-21), as the game takes them (sow_card_codec.hpp PlainWords): letters, digits,
+  // spaces and - ' , only, 80 at most; anything else = no words.
+  function plainWords(v) { return typeof v === "string" && v.length <= 80 && /^[A-Za-z0-9 ',-]*$/.test(v) ? v.trim() : ""; }
+
   // ---- the card text (CardFromText) ----
   function parseCardText(text) {
     if (typeof text !== "string") return { ok: false, why: "not a SoW:CE card" };
@@ -963,7 +976,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var c = {
       format: atoi(lines[0].replace(/\r$/, "").slice(11)), id: "", serial: 0, maker: "", made: "", set: "", tier: 0, finish: 0,
       score: 0, why: [], name: "", rarity: "", rank: "", cls: "", body: "", tribe: "", level: 0, traits: [], notes: [],
-      look: "", pack: "", power: 0, print: 1, mint: "", sig: ""
+      look: "", pack: "", power: 0, print: 1, mint: "", sig: "", wield: "", also: ""
     };
     if (!(c.format >= 1)) return { ok: false, why: "the card's format number is damaged" };
     var inLook = false, endedLook = false, look = "";
@@ -993,6 +1006,8 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
         case "rarity": c.rarity = v; break;
         case "rank": c.rank = v; break;
         case "class": c.cls = v; break;
+        case "wield": c.wield = plainWords(v); break;
+        case "also": c.also = plainWords(v); break;
         case "body": c.body = v; break;
         case "tribe": c.tribe = v; break;
         case "level": c.level = atoi(v); break;
@@ -1193,7 +1208,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     CARD_W: CARD_W, CARD_H: CARD_H, ART: { x: ART_X, y: ART_Y, w: ART_W, h: ART_H }, MAX_TEXT: MAX_TEXT, MAX_FILE: MAX_FILE, MAX_SIDE: MAX_SIDE,
     TIER_NAMES: TIER_NAMES, FINISH_NAMES: FINISH_NAMES, CONDITION_NAMES: CONDITION_NAMES, TIER_ODDS: TIER_ODDS, FINISH_ODDS: FINISH_ODDS,
     POWER_LO: POWER_LO, POWER_HI: POWER_HI, TIER_PRICE: TIER_PRICE, FINISH_MULT: FINISH_MULT, CONDITION_MULT: CONDITION_MULT,
-    LAYERS: LAYERS,
+    LAYERS: LAYERS, CLASS_WORDS: CLASS_WORDS, classWord: classWord,
     rollsFromId: rollsFromId, validId: validId, conditionOf: conditionOf, priceMirian: priceMirian, pullOneIn: pullOneIn,
     crc32: crc32, walkPng: walkPng, unfilter: unfilter, extractPixels: extractPixels, parseCardText: parseCardText, inflateZlib: inflateZlib,
     readCard: readCard, isUndressPiece: isUndressPiece, prettyRecord: prettyRecord, parseLook: parseLook,
@@ -1612,9 +1627,11 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var h = el("h2", "facts-name", cap(d.name || "Unnamed captain", 80));
     h.style.color = NAME_COLOUR[d.finish] || "";
     box.appendChild(h);
-    var who = [d.cls, d.body, d.tribe].filter(Boolean).map(function (x) { return cap(x, 40); }).join(", ");
+    var who = [R.classWord(d.cls), d.body, d.tribe].filter(Boolean).map(function (x) { return cap(x, 40); }).join(", ");
     var rank = [d.level ? "Level " + d.level : "", cap(d.rarity, 20), (cap(d.rank, 20) || "captain").toLowerCase()].filter(Boolean).join(" ");
     box.appendChild(el("p", "facts-who", (who ? who + ". " : "") + rank + "."));
+    if (d.wield)   // read from the captain in the picture when the card was made (2026-12-21); older cards don't say
+      box.appendChild(el("p", "facts-line", "In his hands: " + cap(d.wield, 80) + "." + (d.also ? " Also on him: " + cap(d.also, 80) + "." : "")));
     var tier = el("p", "facts-tier");
     tier.style.setProperty("--accent", METAL[d.tier].accent);
     tier.textContent = R.TIER_NAMES[d.tier] + (d.finish ? " " + R.FINISH_NAMES[d.finish] : "") +
