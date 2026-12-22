@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-2zlcbiyet0wkRcnhYG8/DB35URLS0TDaNSB96T42/9M='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-5s/BUIrHtYRh0SqiF7jkaOAyJeg+cxvrn9x0B9pQ21E='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Captain cards - SoW:CE</title>
@@ -965,6 +965,8 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
   }
   // The weapon words of a card (2026-12-21), as the game takes them (sow_card_codec.hpp PlainWords): letters, digits,
   // spaces and - ' , only, 80 at most; anything else = no words.
+  // Who he is, whole (sow_card_codec.hpp FullName): "Gruk Bag-Head". A card made before 2026-12-22 has no title.
+  function fullName(c) { return c.name ? c.name + (c.title ? " " + c.title : "") : ""; }
   function plainWords(v) { return typeof v === "string" && v.length <= 80 && /^[A-Za-z0-9 ',-]*$/.test(v) ? v.trim() : ""; }
 
   // ---- the card text (CardFromText) ----
@@ -975,7 +977,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var lines = text.split("\n");
     var c = {
       format: atoi(lines[0].replace(/\r$/, "").slice(11)), id: "", serial: 0, maker: "", made: "", set: "", tier: 0, finish: 0,
-      score: 0, why: [], name: "", rarity: "", rank: "", cls: "", body: "", tribe: "", level: 0, traits: [], notes: [],
+      score: 0, why: [], name: "", title: "", rarity: "", rank: "", cls: "", body: "", tribe: "", level: 0, traits: [], notes: [],
       look: "", pack: "", power: 0, print: 1, mint: "", sig: "", wield: "", also: ""
     };
     if (!(c.format >= 1)) return { ok: false, why: "the card's format number is damaged" };
@@ -1003,6 +1005,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
         case "score": { var s = parseFloat(v); c.score = isFinite(s) ? s : 0; break; }
         case "why": if (c.why.length < 32) c.why.push(v); break;
         case "name": c.name = v; break;
+        case "title": c.title = v.length <= 160 ? v.trim() : ""; break;
         case "rarity": c.rarity = v; break;
         case "rank": c.rank = v; break;
         case "class": c.cls = v; break;
@@ -1205,6 +1208,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
   }
 
   return {
+    fullName: fullName,
     CARD_W: CARD_W, CARD_H: CARD_H, ART: { x: ART_X, y: ART_Y, w: ART_W, h: ART_H }, MAX_TEXT: MAX_TEXT, MAX_FILE: MAX_FILE, MAX_SIDE: MAX_SIDE,
     TIER_NAMES: TIER_NAMES, FINISH_NAMES: FINISH_NAMES, CONDITION_NAMES: CONDITION_NAMES, TIER_ODDS: TIER_ODDS, FINISH_ODDS: FINISH_ODDS,
     POWER_LO: POWER_LO, POWER_HI: POWER_HI, TIER_PRICE: TIER_PRICE, FINISH_MULT: FINISH_MULT, CONDITION_MULT: CONDITION_MULT,
@@ -1345,7 +1349,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
       img.alt = "";
       img.width = 75; img.height = 105;
       b.appendChild(img);
-      b.appendChild(el("span", null, cap(c.res.card.name || "Unnamed captain", 40)));
+      b.appendChild(el("span", null, cap(R.fullName(c.res.card) || "Unnamed captain", 40)));
       b.addEventListener("click", function () { select(i); renderStrip(); });
       strip.appendChild(b);
     });
@@ -1422,7 +1426,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
   function buildCaseLabel(d) {
     var ser = "SOW:CE CAPTAIN CARDS" + (d.made && d.made.length >= 4 ? "  " + d.made.slice(0, 4) : "");
     $("c3d-cl-ser").textContent = ser;
-    $("c3d-cl-name").textContent = cap(d.name || "Unnamed captain", 40);
+    $("c3d-cl-name").textContent = cap(R.fullName(d) || "Unnamed captain", 40);
     var pull = R.TIER_NAMES[d.tier] + (d.finish ? " " + R.FINISH_NAMES[d.finish] : "") +
                (d.power > 0 ? "  ·  POWER " + d.power : "") + (d.level > 0 ? "  ·  LV " + d.level : "");
     $("c3d-cl-pull").textContent = pull;
@@ -1468,7 +1472,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     $("card-art").src = c.url;
     $("card-frame").src = c.url;
     $("card-lv").src = c.url;
-    card.setAttribute("aria-label", "The card of " + cap(d.name || "an unnamed captain", 60) + ". Press Enter to turn it over.");
+    card.setAttribute("aria-label", "The card of " + cap(R.fullName(d) || "an unnamed captain", 60) + ". Press Enter to turn it over.");
     view.tFlip = 0;                                    // a new card shows its front
     view.flip = reduceMotion.matches ? 0 : view.flip;
     card.setAttribute("aria-pressed", "false");
@@ -1566,7 +1570,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var back = $("card-back-inner");
     back.textContent = "";
     var head = el("div", "b-head");
-    head.appendChild(el("span", "b-name", cap(d.name || "Unnamed captain", 48)));
+    head.appendChild(el("span", "b-name", cap(R.fullName(d) || "Unnamed captain", 48)));
     head.appendChild(el("span", "b-tier", R.TIER_NAMES[d.tier] + (d.finish ? "  " + R.FINISH_NAMES[d.finish] : "")));
     back.appendChild(head);
     back.appendChild(el("h4", null, "Traits"));
@@ -1624,7 +1628,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
   function buildFacts(c) {
     var d = c.res.card, box = $("cards-facts");
     box.textContent = "";
-    var h = el("h2", "facts-name", cap(d.name || "Unnamed captain", 80));
+    var h = el("h2", "facts-name", cap(R.fullName(d) || "Unnamed captain", 80));
     h.style.color = NAME_COLOUR[d.finish] || "";
     box.appendChild(h);
     var who = [R.classWord(d.cls), d.body, d.tribe].filter(Boolean).map(function (x) { return cap(x, 40); }).join(", ");
