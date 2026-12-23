@@ -417,15 +417,15 @@ html.harvest{
   <h1>Shadow of Mordor Mesh Tools</h1>
   <p class="tl-lead">A Blender add-on that imports Shadow of Mordor meshes, shows your edits in the running game and saves them as mods.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Blender 4.2 and newer</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 1.3 &middot; 23 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29</p>
+  <p class="tl-meta">Version 1.3 &middot; 23 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29 &middot; 4 downloads</p>
   <div class="tl-shots">
     <figure><a href="game_edited.jpg" target="_blank" rel="noopener"><img src="game_edited.jpg" alt="Celebrimbor in the running game, seen from behind, with a crown of tall golden spikes and dark bronze armor." loading="lazy" decoding="async"></a><figcaption>In the game, edited: a new crown and darker armor</figcaption></figure>
     <figure><a href="game_original.jpg" target="_blank" rel="noopener"><img src="game_original.jpg" alt="Celebrimbor at the same spot in the running game as it ships him, pale and glowing, with his thin crown." loading="lazy" decoding="async"></a><figcaption>In the game, as it ships him</figcaption></figure>
     <figure><a href="orc_edited.jpg" target="_blank" rel="noopener"><img src="orc_edited.jpg" alt="An armored orc from Shadow of Mordor, rendered in Blender, with longer tusks and horns, longer shoulder blades and red war paint." loading="lazy" decoding="async"></a><figcaption>In Blender: an orc with new horns, shoulder blades and war paint</figcaption></figure>
   </div>
   <div class="tl-text">
-    <p>This is a Blender add-on for modding the meshes of Middle-earth: Shadow of Mordor. It reads the game&#x27;s archives itself, so there is nothing to extract first. Pick a mesh from the list and it comes in with its skeleton, bone weights, normals, UVs, cloth, materials and pictures.</p>
-    <p>With the game running, Go Live sends your edits to it. Shapes, sculpting, weights, cloaks, materials and painted pictures change in the game a moment after you pause.</p>
+    <p>This is a Blender add-on for modding the meshes of Middle-earth: Shadow of Mordor. It reads the game&#x27;s archives itself, so there is nothing to extract first. Pick a mesh from the list and it comes in with its skeleton, bone weights, normals, UVs, cloth, materials and textures.</p>
+    <p>With the game running, Go Live sends your edits to it. Shapes, sculpting, weights, cloaks, materials and painted textures change in the game a moment after you pause.</p>
     <p>When you like the result, Put Mod in Game saves it as a mod the game loads by itself. The game&#x27;s own files are never changed, and saving over a mod keeps the version before it.</p>
   </div>
   <figure class="tl-window tl-window-wide"><a href="addon_window.png" target="_blank" rel="noopener"><img src="addon_window.png" alt="Blender with the Mordor Mesh sidebar: the edited orc, the list of the game&#x27;s meshes, the import options and the Go Live button." loading="lazy" decoding="async"></a><figcaption>The add-on in Blender.</figcaption></figure>
@@ -460,7 +460,7 @@ html.harvest{
     <li>Many meshes share a material, and a change shows on all of them. With This mesh only, the saved mod changes one mesh and nothing else.</li>
     <li>New parts can bring materials of their own, up to 15 for a mesh. They come with the saved mod, after a restart.</li>
     <li>Use the Pose writes a mesh in its pose, so scaling a bone gives a character a bigger head or longer arms. The joints stay where the game&#x27;s animations put them.</li>
-    <li>A mod with edited pictures can be large. The orc shown here comes to 94 MB.</li>
+    <li>A mod with edited textures can be large. The orc shown here comes to 94 MB.</li>
     <li>Save Mod File writes one file to share. Tick Works without this add-on for players who do not have it.</li>
     <li>If the game is in Program Files, Windows may block writing there. Start Blender as administrator in that case.</li>
     <li>Tested on Blender 4.2 LTS, 5.0, 5.2 and 5.3.</li>
@@ -469,7 +469,7 @@ html.harvest{
   <div class="tl-ver">
     <h3>Version 1.3 &middot; 23 December 2026</h3>
     <h4>Added</h4>
-    <ul><li>Import of every mesh in the game with its skeleton, weights, materials and pictures.</li><li>Live editing in the running game.</li><li>Mods with backups, a launch option and a single file to share.</li><li>Editing of cloth, materials and pictures.</li><li>New material slots, materials for one mesh only, and proportions from the pose.</li></ul>
+    <ul><li>Import of every mesh in the game with its skeleton, weights, materials and textures.</li><li>Live editing in the running game.</li><li>Mods with backups, a launch option and a single file to share.</li><li>Editing of cloth, materials and textures.</li><li>New material slots, materials for one mesh only, and proportions from the pose.</li></ul>
   </div>
   <h2 id="how">How it works</h2>
   <p class="tl-how">The add-on reads and writes the game&#x27;s own mesh, skeleton, cloth, material and texture formats. Parts you leave alone keep the exact bytes they shipped with. For live editing it puts the edited files into the Mods folder beside the game&#x27;s files and asks the running game to load them, through the game&#x27;s own functions. It does not change the game&#x27;s code, does not go online and starts no other programs.</p>
