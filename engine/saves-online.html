@@ -581,7 +581,7 @@ stack read in free roam held <code>StateSupported</code> (priority 15) below <co
   switch-off is only that element's callback (<code>element+0x30</code> = 0x1983288), which hides its <code>Value</code> and
   <code>Desc</code> children on every update; the same callback also completes the header's transition step
   (0x328748). The header type numbering changed between patches (5 in the older archives, 6 in the
-  final one). Currency icons are glyph tokens, not pictures: the Mirian setter 0xE49020 sets
+  final one). Currency icons are glyph tokens, not textures: the Mirian setter 0xE49020 sets
   <code>Desc</code> to the item's <code>UIItemData.GlyphReplacement.TokenText</code> (fallback <code>{M}</code>), and
   <code>Interface/GlyphReplacement::PremiumCurrencyIcon</code> = <code>{G}</code> draws <code>kraken\gold.tex</code>.</li>
 </ul>
