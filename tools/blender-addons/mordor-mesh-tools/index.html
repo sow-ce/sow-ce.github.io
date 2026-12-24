@@ -7,7 +7,7 @@
 <meta property="og:title" content="Shadow of Mordor Mesh Tools - SoW:CE Tools">
 <meta property="og:description" content="A Blender add-on that imports Shadow of Mordor meshes, shows your edits in the running game and saves them as mods.">
 <meta property="og:url" content="https://sow-ce.github.io/tools/blender-addons/mordor-mesh-tools/">
-<meta property="og:image" content="https://sow-ce.github.io/tools/blender-addons/mordor-mesh-tools/game_edited.jpg">
+<meta property="og:image" content="https://sow-ce.github.io/tools/blender-addons/mordor-mesh-tools/talion_long.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath transform='rotate(-14 32 26)' d='M3,26A29,12 0 0 1 61,26' fill='none' stroke='%237f8a9c' stroke-width='7'/%3E%3Cpath d='M26,8L32,0L38,8V46H26Z' fill='%238cd9ff'/%3E%3Crect x='14' y='45' width='36' height='6.5' rx='1' fill='%23e9eef6'/%3E%3Crect x='28' y='51' width='8' height='12' fill='%2366bff2'/%3E%3Cpath transform='rotate(-14 32 26)' d='M3,26A29,12 0 0 0 61,26' fill='none' stroke='%23f7f9fc' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://sow-ce.github.io/tools/blender-addons/mordor-mesh-tools/">
@@ -417,8 +417,10 @@ html.harvest{
   <h1>Shadow of Mordor Mesh Tools</h1>
   <p class="tl-lead">A Blender add-on that imports Shadow of Mordor meshes, shows your edits in the running game and saves them as mods.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Blender 4.2 and newer</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 1.3 &middot; 23 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29 &middot; 4 downloads</p>
+  <p class="tl-meta">Version 1.3.1 &middot; 23 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29</p>
   <div class="tl-shots">
+    <figure><a href="talion_long.jpg" target="_blank" rel="noopener"><img src="talion_long.jpg" alt="Talion in the running game, seen from behind, with longer arms and longer legs under his cloak." loading="lazy" decoding="async"></a><figcaption>In the game: Talion with 30% longer arms and 20% longer legs</figcaption></figure>
+    <figure><a href="talion_original.jpg" target="_blank" rel="noopener"><img src="talion_original.jpg" alt="Talion at the same moment in the running game with the proportions the game ships him with." loading="lazy" decoding="async"></a><figcaption>The same moment, as the game ships him</figcaption></figure>
     <figure><a href="game_edited.jpg" target="_blank" rel="noopener"><img src="game_edited.jpg" alt="Celebrimbor in the running game, seen from behind, with a crown of tall golden spikes and dark bronze armor." loading="lazy" decoding="async"></a><figcaption>In the game, edited: a new crown and darker armor</figcaption></figure>
     <figure><a href="game_original.jpg" target="_blank" rel="noopener"><img src="game_original.jpg" alt="Celebrimbor at the same spot in the running game as it ships him, pale and glowing, with his thin crown." loading="lazy" decoding="async"></a><figcaption>In the game, as it ships him</figcaption></figure>
     <figure><a href="orc_edited.jpg" target="_blank" rel="noopener"><img src="orc_edited.jpg" alt="An armored orc from Shadow of Mordor, rendered in Blender, with longer tusks and horns, longer shoulder blades and red war paint." loading="lazy" decoding="async"></a><figcaption>In Blender: an orc with new horns, shoulder blades and war paint</figcaption></figure>
@@ -426,17 +428,18 @@ html.harvest{
   <div class="tl-text">
     <p>This is a Blender add-on for modding the meshes of Middle-earth: Shadow of Mordor. It reads the game&#x27;s archives itself, so there is nothing to extract first. Pick a mesh from the list and it comes in with its skeleton, bone weights, normals, UVs, cloth, materials and textures.</p>
     <p>With the game running, Go Live sends your edits to it. Shapes, sculpting, weights, cloaks, materials and painted textures change in the game a moment after you pause.</p>
+    <p>Sliders change a character&#x27;s proportions: longer legs, broader shoulders, a bigger head. Joints can also be moved by hand in Edit Mode. The body bends at its new joints, the feet stay on the ground, and the character&#x27;s other outfits and pieces follow.</p>
     <p>When you like the result, Put Mod in Game saves it as a mod the game loads by itself. The game&#x27;s own files are never changed, and saving over a mod keeps the version before it.</p>
   </div>
-  <figure class="tl-window tl-window-wide"><a href="addon_window.png" target="_blank" rel="noopener"><img src="addon_window.png" alt="Blender with the Mordor Mesh sidebar: the edited orc, the list of the game&#x27;s meshes, the import options and the Go Live button." loading="lazy" decoding="async"></a><figcaption>The add-on in Blender.</figcaption></figure>
+  <figure class="tl-window tl-window-wide"><a href="addon_window.png" target="_blank" rel="noopener"><img src="addon_window.png" alt="Blender with the Mordor Mesh sidebar: Talion with his armature, and the Proportions and Joints panel with its sliders." loading="lazy" decoding="async"></a><figcaption>The Proportions and Joints panel in Blender.</figcaption></figure>
   <section class="tl-dl" id="download" aria-labelledby="dl-head">
     <h2 id="dl-head">Download</h2>
     <ul class="tl-risks">
       <li>It&#x27;s unofficial and still experimental.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games or Monolith Productions.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-mordor-mesh-tools-v1.3/SOWCE_MordorMeshTools_v1.3.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of Mordor Mesh Tools 1.3</span></a>
-    <p class="tl-file">SOWCE_MordorMeshTools_v1.3.zip &middot; 0.2 MB<br>SHA-256 11e4c9db32954e39b528d1e1d1e82e90ca742fff4960084484aec95c7b7c34e3</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-mordor-mesh-tools-v1.3.1/SOWCE_MordorMeshTools_v1.3.1.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of Mordor Mesh Tools 1.3.1</span></a>
+    <p class="tl-file">SOWCE_MordorMeshTools_v1.3.1.zip &middot; 0.2 MB<br>SHA-256 d51b8ab74ee3460be7190aa2bf48278ca6ec40615efc81185fccb532ad305554</p>
     <p class="tl-terms">The <a href="../../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -446,6 +449,7 @@ html.harvest{
     <li>In the 3D viewport, press N and open the Mordor Mesh tab. Press Read Game Files.</li>
     <li>Pick a mesh and press Import Mesh. Parts imported one after another make one character.</li>
     <li>Start the game as always, press Go Live, and edit.</li>
+    <li>To change proportions, select the mesh or its armature and open the Proportions and Joints panel.</li>
     <li>To keep the edit, open the Export panel, name the mod and press Put Mod in Game.</li>
     <li>Press Copy Launch Option and paste it into the game&#x27;s launch options once. The mod counts from the next start.</li>
   </ol>
@@ -454,12 +458,15 @@ html.harvest{
     <li>Tested with the Steam copy on Windows. The GOG copy has the same game program, but the add-on has not been tried with it in the game.</li>
     <li>Show Original and Send Now switch between the game&#x27;s version and yours, so you can compare them in the game.</li>
     <li>Stop, or a restart of the game, takes back every live edit that was not saved as a mod.</li>
-    <li>Clear the launch option to play without mods. Restore Backup brings back any of the newest ten saves.</li>
+    <li>Clear the launch option to play without mods. Restore Backup brings back any of the newest ten saves, or fewer when a mod is very large.</li>
     <li>Run the game in a window or borderless, so it stays visible beside Blender. A minimized or fully covered game stops drawing, and edits wait until it draws again.</li>
     <li>An edited cloak, skirt or hood follows a few seconds after you stop editing, and the game goes on simulating it.</li>
     <li>Many meshes share a material, and a change shows on all of them. With This mesh only, the saved mod changes one mesh and nothing else.</li>
     <li>New parts can bring materials of their own, up to 15 for a mesh. They come with the saved mod, after a restart.</li>
-    <li>Use the Pose writes a mesh in its pose, so scaling a bone gives a character a bigger head or longer arms. The joints stay where the game&#x27;s animations put them.</li>
+    <li>Moved joints go to everything the same characters wear: 17 more meshes for Talion and Celebrimbor, 344 for the orcs. They can also stay with one mesh.</li>
+    <li>With every orc reshaped, going live and stopping take up to about a minute each. The saved mod is about 750 MB.</li>
+    <li>The game&#x27;s animations place a few bones themselves, such as the pelvis and the points weapons hang on. Those cannot be moved, and new bones do not reach the game.</li>
+    <li>Animations are not edited. Climbing with changed proportions has not been tested.</li>
     <li>A mod with edited textures can be large. The orc shown here comes to 94 MB.</li>
     <li>Save Mod File writes one file to share. Tick Works without this add-on for players who do not have it.</li>
     <li>If the game is in Program Files, Windows may block writing there. Start Blender as administrator in that case.</li>
@@ -467,12 +474,17 @@ html.harvest{
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 1.3.1 &middot; 23 December 2026</h3>
+    <h4>Added</h4>
+    <ul><li>Proportion sliders for size, thickness, legs, arms, torso, shoulders, neck, head, hands and feet.</li><li>Joints moved in Edit Mode or by the pose reach the game, live and in saved mods.</li><li>Fit Mesh to Joints stretches a mesh to its moved joints.</li><li>The other outfits and pieces of a character follow its moved joints, with their cloth and ragdolls.</li></ul>
+    <h4>Changed</h4>
+    <ul><li>Live editing takes less of Blender&#x27;s time when many meshes are live.</li><li>Backups of very large mods are limited to 2 GB together. The newest two always stay.</li></ul>
     <h3>Version 1.3 &middot; 23 December 2026</h3>
     <h4>Added</h4>
     <ul><li>Import of every mesh in the game with its skeleton, weights, materials and textures.</li><li>Live editing in the running game.</li><li>Mods with backups, a launch option and a single file to share.</li><li>Editing of cloth, materials and textures.</li><li>New material slots, materials for one mesh only, and proportions from the pose.</li></ul>
   </div>
   <h2 id="how">How it works</h2>
-  <p class="tl-how">The add-on reads and writes the game&#x27;s own mesh, skeleton, cloth, material and texture formats. Parts you leave alone keep the exact bytes they shipped with. For live editing it puts the edited files into the Mods folder beside the game&#x27;s files and asks the running game to load them, through the game&#x27;s own functions. It does not change the game&#x27;s code, does not go online and starts no other programs.</p>
+  <p class="tl-how">The add-on reads and writes the game&#x27;s own mesh, skeleton, cloth, material and texture formats. Parts you leave alone keep the exact bytes they shipped with. For live editing it puts the edited files into the Mods folder beside the game&#x27;s files and asks the running game to load them, through the game&#x27;s own functions. Moved joints it writes into the running game&#x27;s memory, and Stop puts the game&#x27;s own numbers back. It does not change the game&#x27;s code, does not go online and starts no other programs.</p>
   <p class="tl-help">Found a problem? Report it on <a href="https://discord.gg/shadow-of-war-modding-community-1135521354838458438" target="_blank" rel="noopener">Discord</a>.</p>
 </main>
 
