@@ -1029,12 +1029,12 @@ key's member with no null check (0x7C12F3).</p>
   (0x18E73B4: for kind 6 the type its MapMarker rule picks; for kind 2 the member's own type, 0x4AA220) has
   <code>CharacterData</code>, and whether its target (the type's <code>DefaultMapTarget</code>, 0x18E7394) has
   <code>InheritParentCharacterStates</code> on. If both hold, the clip is the type's <code>IconMovieClip</code>, and LoadTarget runs the
-  states (0xD88020) and puts the picture in the clip's child <code>LoadTarget</code>, or else in <code>Content</code> &gt; <code>LoadTarget</code>.
-  Otherwise the clip is the target's <code>Symbol</code>, sent to its <code>normal</code> label (clip slot 112), with the picture only at
-  <code>Content</code> &gt; <code>LoadTarget</code>. With no holder, nothing is loaded and the clip's own placeholder shows. The picture is a
+  states (0xD88020) and puts the texture in the clip's child <code>LoadTarget</code>, or else in <code>Content</code> &gt; <code>LoadTarget</code>.
+  Otherwise the clip is the target's <code>Symbol</code>, sent to its <code>normal</code> label (clip slot 112), with the texture only at
+  <code>Content</code> &gt; <code>LoadTarget</code>. With no holder, nothing is loaded and the clip's own placeholder shows. The texture is a
   state's texture override, else the target's <code>ZoneMapTexture</code>, then its <code>IconTexture</code>, then the type's
   <code>IconTexture</code>. A map icon draws only a resident texture: <code>IconTexture</code> is a bare path that nothing loads, and only a
-  card picture's <code>DescriptionImgBundle</code> loads a bundle. In <code>sphud.gfx</code>, <code>SPH-UserWaypoint</code>, <code>SPH-SimpleMarker</code> and
+  card texture's <code>DescriptionImgBundle</code> loads a bundle. In <code>sphud.gfx</code>, <code>SPH-UserWaypoint</code>, <code>SPH-SimpleMarker</code> and
   <code>SPH-CharacterMarkerCommon</code> keep <code>LoadTarget</code> at the top with no <code>Content</code>; <code>minimap.gfx</code>'s <code>MM-LoadTarget</code> (labels
   normal, new, blink) has <code>Content</code> &gt; <code>LoadTarget</code>. Of 30 <code>Interface/NavMarkerCharacterData</code> records, <code>ForgeTower</code>
   tints its default state 0xFFED5F09 (state 6 <code>SoP_Targeted</code> 0xFFFFC640, 15 <code>PlayerFollower</code> 0xFF09D5ED),
