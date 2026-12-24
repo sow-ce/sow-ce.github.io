@@ -267,7 +267,7 @@ caps the card and not the captain. Miscellaneous passives and rarity are not dra
 row's icon is the captain's trait count in that row.</p>
 <p><strong>Icons</strong> are <code>Icon</code> strings (<code>interface\textures\hud\traits\enemy\...\x.tex</code>); base icons ship in
 <code>interface\bundles\ingame_navmarkers.bndl</code>. A trait's <code>PreviewBundle</code> holds only its preview movie, and
-the picture behind a card is the trait's own <code>PreviewMovie</code>. <code>GameModes.Bundle</code> gives each game mode one
+the image behind a card is the trait's own <code>PreviewMovie</code>. <code>GameModes.Bundle</code> gives each game mode one
 UI texture bundle: the fourth DLC's mode <code>interface\bundles\ingame_tex_dlc.bndl</code> (129 textures, 7.1 MB,
 all 42 icons of <code>hud\traits\enemy\dlc4\</code>), the third DLC's <code>ingame_tex_dlc2.bndl</code> (43 assets, no trait
 icon the campaign lacks), and the other 11 modes <code>ingame_tex_talion.bndl</code>. The campaign therefore never
@@ -276,7 +276,7 @@ base set) are resident in no campaign bundle, and the card's request is register
 draws a placeholder. The icons also ship as loose files, but a loose path alone stays absent: only a
 bundle makes them resident. The card builds from the path, so a reopened card shows art that has
 arrived since. The 484 traits use 161 distinct icons. Of the traits, 68 have no icon and 54 name
-<code>pda\orcattributes\placeholder.tex</code> (resident, a real picture); 116 of those 122 have no <code>UIGroup</code>.
+<code>pda\orcattributes\placeholder.tex</code> (resident, a real texture); 116 of those 122 have no <code>UIGroup</code>.
 <code>immunities\immune_curse.tex</code> (only <code>DEMO_ImmuneToCurse</code>) ships in no bundle. The four DLC3 light traits
 share <code>fx\characters\shared\combat\blade_light.tex</code>, which the campaign's bundle carries. Monolith shipped
 identical pixels under several file names (<code>damageboostenemyhealthlow</code> = <code>defenseboostselfhealthlow</code>,
