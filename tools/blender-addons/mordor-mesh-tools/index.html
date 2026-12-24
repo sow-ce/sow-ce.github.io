@@ -417,7 +417,7 @@ html.harvest{
   <h1>Shadow of Mordor Mesh Tools</h1>
   <p class="tl-lead">A Blender add-on that imports Shadow of Mordor meshes, shows your edits in the running game and saves them as mods.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Blender 4.2 and newer</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 1.3.1 &middot; 23 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29 &middot; 3 downloads</p>
+  <p class="tl-meta">Version 1.3.2 &middot; 24 December 2026 &middot; 0.2 MB &middot; Shadow of Mordor 1.0.1951.29</p>
   <div class="tl-shots">
     <figure><a href="talion_long.jpg" target="_blank" rel="noopener"><img src="talion_long.jpg" alt="Talion in the running game, seen from behind, with longer arms and longer legs under his cloak." loading="lazy" decoding="async"></a><figcaption>In the game: Talion with 30% longer arms and 20% longer legs</figcaption></figure>
     <figure><a href="talion_original.jpg" target="_blank" rel="noopener"><img src="talion_original.jpg" alt="Talion at the same moment in the running game with the proportions the game ships him with." loading="lazy" decoding="async"></a><figcaption>The same moment, as the game ships him</figcaption></figure>
@@ -429,6 +429,7 @@ html.harvest{
     <p>This is a Blender add-on for modding the meshes of Middle-earth: Shadow of Mordor. It reads the game&#x27;s archives itself, so there is nothing to extract first. Pick a mesh from the list and it comes in with its skeleton, bone weights, normals, UVs, cloth, materials and textures.</p>
     <p>With the game running, Go Live sends your edits to it. Shapes, sculpting, weights, cloaks, materials and painted textures change in the game a moment after you pause.</p>
     <p>Sliders change a character&#x27;s proportions: longer legs, broader shoulders, a bigger head. Joints can also be moved by hand in Edit Mode. The body bends at its new joints, the feet stay on the ground, and the character&#x27;s other outfits and pieces follow.</p>
+    <p>New bones can be added in Blender: a tail, a hanging chain, horns that move. Attach a part to them and give them a movement, and the saved mod plays it in the game on top of everything the character does.</p>
     <p>When you like the result, Put Mod in Game saves it as a mod the game loads by itself. The game&#x27;s own files are never changed, and saving over a mod keeps the version before it.</p>
   </div>
   <figure class="tl-window tl-window-wide"><a href="addon_window.png" target="_blank" rel="noopener"><img src="addon_window.png" alt="Blender with the Mordor Mesh sidebar: Talion with his armature, and the Proportions and Joints panel with its sliders." loading="lazy" decoding="async"></a><figcaption>The Proportions and Joints panel in Blender.</figcaption></figure>
@@ -438,8 +439,8 @@ html.harvest{
       <li>It&#x27;s unofficial and still experimental.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games or Monolith Productions.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-mordor-mesh-tools-v1.3.1/SOWCE_MordorMeshTools_v1.3.1.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of Mordor Mesh Tools 1.3.1</span></a>
-    <p class="tl-file">SOWCE_MordorMeshTools_v1.3.1.zip &middot; 0.2 MB<br>SHA-256 d51b8ab74ee3460be7190aa2bf48278ca6ec40615efc81185fccb532ad305554</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-mordor-mesh-tools-v1.3.2/SOWCE_MordorMeshTools_v1.3.2.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Shadow of Mordor Mesh Tools 1.3.2</span></a>
+    <p class="tl-file">SOWCE_MordorMeshTools_v1.3.2.zip &middot; 0.2 MB<br>SHA-256 22225ef2d93cbe547f4ddc3aa4ae6601dec35085760c2eb28086ec49ec076d61</p>
     <p class="tl-terms">The <a href="../../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -450,6 +451,7 @@ html.harvest{
     <li>Pick a mesh and press Import Mesh. Parts imported one after another make one character.</li>
     <li>Start the game as always, press Go Live, and edit.</li>
     <li>To change proportions, select the mesh or its armature and open the Proportions and Joints panel.</li>
+    <li>To add bones, pick a bone of the armature and open the New Bones panel: Add Bones, Attach to Bones, Make It Sway.</li>
     <li>To keep the edit, open the Export panel, name the mod and press Put Mod in Game.</li>
     <li>Press Copy Launch Option and paste it into the game&#x27;s launch options once. The mod counts from the next start.</li>
   </ol>
@@ -464,9 +466,13 @@ html.harvest{
     <li>Many meshes share a material, and a change shows on all of them. With This mesh only, the saved mod changes one mesh and nothing else.</li>
     <li>New parts can bring materials of their own, up to 15 for a mesh. They come with the saved mod, after a restart.</li>
     <li>Moved joints go to everything the same characters wear: 17 more meshes for Talion and Celebrimbor, 344 for the orcs. They can also stay with one mesh.</li>
-    <li>With every orc reshaped, going live and stopping take up to about a minute each. The saved mod is about 750 MB.</li>
-    <li>The game&#x27;s animations place a few bones themselves, such as the pelvis and the points weapons hang on. Those cannot be moved, and new bones do not reach the game.</li>
-    <li>Animations are not edited. Climbing with changed proportions has not been tested.</li>
+    <li>With every orc reshaped, going live and stopping take up to about a minute each. A saved mod with new proportions is about 55 MB, and the file the game reads beside it can take up to 400 MB.</li>
+    <li>The game&#x27;s animations place a few bones themselves, such as the pelvis and the points weapons hang on. Those cannot be moved.</li>
+    <li>New bones come with the saved mod, after a restart. In the running game the part follows the bone below until then.</li>
+    <li>New bones only turn. They repeat one movement of their own, and they are not simulated like cloth. In about 2% of the game&#x27;s animations there is no room for them, so they stand still there.</li>
+    <li>Mods of several people work together: new bones all move, and a head or an outfit from another mod goes along with changed proportions. When two mods change the same mesh, or both change the proportions of the same characters, the last one in the list wins. Proportions saved with 1.3.1 need saving once more for this.</li>
+    <li>A character can have 255 bones. Talion&#x27;s outfits leave room for more than 80, orcs for about 140.</li>
+    <li>The game&#x27;s own animations are not edited. Climbing with changed proportions has not been tested.</li>
     <li>A mod with edited textures can be large. The orc shown here comes to 94 MB.</li>
     <li>Save Mod File writes one file to share. Tick Works without this add-on for players who do not have it.</li>
     <li>If the game is in Program Files, Windows may block writing there. Start Blender as administrator in that case.</li>
@@ -474,6 +480,13 @@ html.harvest{
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 1.3.2 &middot; 24 December 2026</h3>
+    <h4>Added</h4>
+    <ul><li>New bones: add them to an armature, attach parts to them and give them a movement that the game plays.</li><li>Constraints, drivers and keys on new bones all reach the mod.</li><li>Several mods with new bones are joined, so all of them move.</li><li>Meshes from other mods go along with changed proportions.</li></ul>
+    <h4>Changed</h4>
+    <ul><li>Mods with new proportions are much smaller: about 55 MB for Talion or for every orc.</li></ul>
+    <h4>Fixed</h4>
+    <ul><li>A mesh on another mesh&#x27;s armature no longer reports joints that were not moved.</li><li>An edited cloak no longer reports painted colors when nobody painted it.</li><li>Blender 4.2 and 5.0 could close, or shade a mesh wrongly, while joints or proportions were edited live.</li><li>When two mods give the same mesh different bones, its skeleton and cloth come from the same mod as the mesh.</li></ul>
     <h3>Version 1.3.1 &middot; 23 December 2026</h3>
     <h4>Added</h4>
     <ul><li>Proportion sliders for size, thickness, legs, arms, torso, shoulders, neck, head, hands and feet.</li><li>Joints moved in Edit Mode or by the pose reach the game, live and in saved mods.</li><li>Fit Mesh to Joints stretches a mesh to its moved joints.</li><li>The other outfits and pieces of a character follow its moved joints, with their cloth and ragdolls.</li></ul>
@@ -484,7 +497,7 @@ html.harvest{
     <ul><li>Import of every mesh in the game with its skeleton, weights, materials and textures.</li><li>Live editing in the running game.</li><li>Mods with backups, a launch option and a single file to share.</li><li>Editing of cloth, materials and textures.</li><li>New material slots, materials for one mesh only, and proportions from the pose.</li></ul>
   </div>
   <h2 id="how">How it works</h2>
-  <p class="tl-how">The add-on reads and writes the game&#x27;s own mesh, skeleton, cloth, material and texture formats. Parts you leave alone keep the exact bytes they shipped with. For live editing it puts the edited files into the Mods folder beside the game&#x27;s files and asks the running game to load them, through the game&#x27;s own functions. Moved joints it writes into the running game&#x27;s memory, and Stop puts the game&#x27;s own numbers back. It does not change the game&#x27;s code, does not go online and starts no other programs.</p>
+  <p class="tl-how">The add-on reads and writes the game&#x27;s own mesh, skeleton, cloth, material and texture formats. Parts you leave alone keep the exact bytes they shipped with. For live editing it puts the edited files into the Mods folder beside the game&#x27;s files and asks the running game to load them, through the game&#x27;s own functions. The movement of new bones goes into copies of the game&#x27;s animation files inside the mod. Moved joints it writes into the running game&#x27;s memory, and Stop puts the game&#x27;s own numbers back. It does not change the game&#x27;s code, does not go online and starts no other programs.</p>
   <p class="tl-help">Found a problem? Report it on <a href="https://discord.gg/shadow-of-war-modding-community-1135521354838458438" target="_blank" rel="noopener">Discord</a>.</p>
 </main>
 
