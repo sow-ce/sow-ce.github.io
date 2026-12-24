@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-5s/BUIrHtYRh0SqiF7jkaOAyJeg+cxvrn9x0B9pQ21E='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'sha256-yUgvLFeq9TMYcH05mUcQb9A68t1PoWf4Infyoj3I2eA='; connect-src 'self' https://sowce-card-exchange.sowce-cards.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Captain cards - SoW:CE</title>
@@ -329,7 +329,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 .face.front{transform:translateZ(1px)}
 .face img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
 .frame{position:absolute;inset:0;width:100%;height:100%;border-radius:4.533%/3.238%;
-  /* the frame with its art window cut out: the picture behind is seen through it */
+  /* the frame with its art window cut out: the image behind is seen through it */
   clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,5.333% 12.19%,94.667% 12.19%,94.667% 82.667%,5.333% 82.667%,5.333% 12.19%)}
 .art-window{position:absolute;left:5.333%;top:12.19%;width:89.333%;height:70.476%;overflow:hidden;background:#050508}
 .art{position:absolute;width:111.94%;left:-5.97%;top:-17.297%;transform-origin:50% 47.43%;transform:translate(var(--px,0%),var(--py,0%)) scale(1.09);filter:contrast(1.06) saturate(1.05)}
@@ -535,7 +535,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 
 <main class="wrap cards-page" id="main">
   <h1>Captain cards</h1>
-  <p class="cards-lead">A captain card is a picture of one of your orcs that carries his whole look inside it. Below is the library of orcs players have shared from the game, and under it you can hold up a card of your own.</p>
+  <p class="cards-lead">A captain card is an image of one of your orcs that carries his whole look inside it. Below is the library of orcs players have shared from the game, and under it you can hold up a card of your own.</p>
   <p class="cards-noscript" id="cards-noscript-note">This page needs JavaScript to read a card. Nothing it reads leaves your browser.</p>
 
   <section class="lib" id="library" data-exchange="https://sowce-card-exchange.sowce-cards.workers.dev" hidden>
@@ -647,7 +647,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 
   <section class="cards-sec" id="make">
     <h2>Making a card</h2>
-    <p>In the game, right-click a captain on the Army screen to open the Captain Studio, then go to <b>Quick &gt; Cards</b>. Move the picture frame over him and press <b>Make the card</b>. <b>Open a pack</b> rolls him several times and makes a card of each look, then gives him his own look back unless you keep the last one.</p>
+    <p>In the game, right-click a captain on the Army screen to open the Captain Studio, then go to <b>Quick &gt; Cards</b>. Move the frame over him and press <b>Make the card</b>. <b>Open a pack</b> rolls him several times and makes a card of each look, then gives him his own look back unless you keep the last one.</p>
     <p>Every card goes into your binder, which is the folder <code>x64\sowframework\cards</code> in your Shadow of War folder. To share one, send the PNG file itself. <b>Open the exchange</b>, on the same page, puts your cards up so other players can buy copies.</p>
   </section>
 
@@ -663,16 +663,16 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 
   <section class="cards-sec" id="carries">
     <h2>What a card carries</h2>
-    <p>The picture, the captain's name, class, body, tribe, level and traits as text, and his look as a list of the game's own record names. It doesn't carry your save, your Steam account or your exchange key, and a card from someone else can only change what a look you saved yourself could change.</p>
-    <p>When you put a card up from the game, the library keeps its picture, the captain's name and the maker name you chose (or none). It keeps no account: the game proves a card is yours with a key that stays on your PC.</p>
-    <p>The card holds that data twice: once in the PNG file, and once hidden in the lowest bit of the picture's pixels, so it survives an app that strips a file's extra data. A screenshot of a card, a JPEG or a resized copy loses both.</p>
+    <p>The image, the captain's name, class, body, tribe, level and traits as text, and his look as a list of the game's own record names. It doesn't carry your save, your Steam account or your exchange key, and a card from someone else can only change what a look you saved yourself could change.</p>
+    <p>When you put a card up from the game, the library keeps its image, the captain's name and the maker name you chose (or none). It keeps no account: the game proves a card is yours with a key that stays on your PC.</p>
+    <p>The card holds that data twice: once in the PNG file, and once hidden in the lowest bit of the image's pixels, so it survives an app that strips a file's extra data. A screenshot of a card, a JPEG or a resized copy loses both.</p>
   </section>
 
   <section class="cards-sec" id="trouble">
     <h2>When a card won't open</h2>
     <ul>
       <li><b>It says JPEG, or not a PNG.</b> The file was converted. Ask for the original PNG.</li>
-      <li><b>It says the card data is gone.</b> The picture was edited or re-compressed with loss. The original file still works.</li>
+      <li><b>It says the card data is gone.</b> The image was edited or re-compressed with loss. The original file still works.</li>
       <li><b>It opens here but not in the game</b>, or the other way round: tell me on Discord and attach the file.</li>
     </ul>
   </section>
@@ -719,8 +719,8 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
  * The look block is the Captain Studio's saved look (ui/sow_ui_captain_studio_saved.inl), sorted into the same wear
  * layers the game's "Wear:" chips use (StudioColourTokenLayer and the cell rules there).
  *
- * HOSTILE INPUT: a card comes from anyone. Files over 32 MB, pictures over 4096 px a side, chunks that run past the
- * file, card text over 64 KB, a pixel copy whose length or CRC does not hold - refused before use. The picture is
+ * HOSTILE INPUT: a card comes from anyone. Files over 32 MB, images over 4096 px a side, chunks that run past the
+ * file, card text over 64 KB, a pixel copy whose length or CRC does not hold - refused before use. The image is
  * unpacked with a size cap (a deflate bomb stops at the size the header promises). Nothing here touches the page:
  * the page script (cards_page.js) puts every string in with textContent.
  *
@@ -857,17 +857,17 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     return out;
   }
 
-  // ---- the picture: zlib -> scanlines -> RGBA (8-bit RGB or RGBA, not interlaced: what the game writes) ----
+  // ---- the image: zlib -> scanlines -> RGBA (8-bit RGB or RGBA, not interlaced: what the game writes) ----
   // The browser's own inflater, read in pieces and stopped at `limit` bytes (a deflate bomb gets no further).
   async function inflateZlib(data, limit) {
-    if (typeof DecompressionStream === "undefined") throw new Error("this browser cannot unpack a PNG's picture");
+    if (typeof DecompressionStream === "undefined") throw new Error("this browser cannot unpack a PNG's image");
     var reader = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
     var parts = [], total = 0;
     for (;;) {
       var r = await reader.read();
       if (r.done) break;
       total += r.value.length;
-      if (total > limit) { try { await reader.cancel(); } catch (e) { /* already closed */ } throw new Error("the picture unpacks to more than its size"); }
+      if (total > limit) { try { await reader.cancel(); } catch (e) { /* already closed */ } throw new Error("the image unpacks to more than its size"); }
       parts.push(r.value);
     }
     var out = new Uint8Array(total), at = 0;
@@ -882,7 +882,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     return out;
   }
   function plainPng(info) { return info.depth === 8 && (info.colour === 2 || info.colour === 6) && info.interlace === 0; }
-  // Undo the scanline filters (None, Sub, Up, Average, Paeth). null for a damaged picture.
+  // Undo the scanline filters (None, Sub, Up, Average, Paeth). null for a damaged image.
   function unfilter(info, raw) {
     var w = info.width, h = info.height, bpp = info.colour === 6 ? 4 : 3, stride = w * bpp;
     if (raw.length < h * (stride + 1)) return null;
@@ -909,8 +909,8 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     }
     return rgba;
   }
-  // The picture's RGBA: our own decoder for the plain kind; opts.decodeImage (the page's canvas route) for anything else.
-  async function picturePixels(info, bytes, opts) {
+  // The image's RGBA: our own decoder for the plain kind; opts.decodeImage (the page's canvas route) for anything else.
+  async function imagePixels(info, bytes, opts) {
     if (plainPng(info)) {
       var bpp = info.colour === 6 ? 4 : 3, expect = info.height * (info.width * bpp + 1);
       var inflate = opts.inflate || inflateZlib;
@@ -1051,11 +1051,11 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var info = walkPng(bytes);
     if (!info.ok) return { ok: false, why: info.why };
     if (!info.width || !info.height || info.width > MAX_SIDE || info.height > MAX_SIDE)
-      return { ok: false, why: "the picture is too large or empty" };
+      return { ok: false, why: "the image is too large or empty" };
     var text = info.text, fromPixels = false;
     if (!text && info.width === CARD_W && info.height === CARD_H) {
       var rgba = null;
-      try { rgba = await picturePixels(info, bytes, opts); } catch (e) { rgba = null; }
+      try { rgba = await imagePixels(info, bytes, opts); } catch (e) { rgba = null; }
       text = rgba ? extractPixels(rgba, info.width, info.height) : "";
       fromPixels = !!text;
     }
@@ -1063,7 +1063,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
       return {
         ok: false, width: info.width, height: info.height,
         why: info.width === CARD_W && info.height === CARD_H
-          ? "a picture of the right size, but its card data is gone (re-compressed, or edited)"
+          ? "an image of the right size, but its card data is gone (re-compressed, or edited)"
           : "not a SoW:CE card (no card data; a card is " + CARD_W + " x " + CARD_H + ")"
       };
     }
@@ -1222,7 +1222,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
 
 /* SoW:CE Captain Cards - the card page (2026-11-08). Reads cards with cards_reader.js (window.SoWCards) and shows
  * them the way the game's binder does (framework/sowframework/ui/sow_ui_card_view.hpp): the card tilts toward the
- * pointer, sways at rest, turns over on a click, its picture sits behind the frame's window (parallax), and a glare
+ * pointer, sways at rest, turns over on a click, its image sits behind the frame's window (parallax), and a glare
  * band plus the finish's own sheen (Foil, Gold, Mithril, Shadow) follow the tilt. The colours are the game's
  * (TierMetal, BandMetal, NameColour).
  *
@@ -1608,7 +1608,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var foot = el("div", "b-foot");
     foot.appendChild(el("p", null, "No. " + pad4(d.serial) + (d.maker ? "  by " + cap(d.maker, 30) : "") + (d.made ? "  " + cap(d.made, 20) : "")));
     foot.appendChild(el("p", null, cap(d.set || "SoW:CE Captains", 40) + (d.pack ? "  " + cap(d.pack, 40) : "") + (d.id ? "  id " + d.id.toUpperCase() : "")));
-    foot.appendChild(el("p", "b-dim", d.look ? "Drop the card's PNG into x64\\sowframework\\cards to collect it." : "A picture card: it carries no look."));
+    foot.appendChild(el("p", "b-dim", d.look ? "Drop the card's PNG into x64\\sowframework\\cards to collect it." : "An image card: it carries no look."));
     back.appendChild(foot);
   }
 
@@ -1634,7 +1634,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     var who = [R.classWord(d.cls), d.body, d.tribe].filter(Boolean).map(function (x) { return cap(x, 40); }).join(", ");
     var rank = [d.level ? "Level " + d.level : "", cap(d.rarity, 20), (cap(d.rank, 20) || "captain").toLowerCase()].filter(Boolean).join(" ");
     box.appendChild(el("p", "facts-who", (who ? who + ". " : "") + rank + "."));
-    if (d.wield)   // read from the captain in the picture when the card was made (2026-12-21); older cards don't say
+    if (d.wield)   // read from the captain in the image when the card was made (2026-12-21); older cards don't say
       box.appendChild(el("p", "facts-line", "In his hands: " + cap(d.wield, 80) + "." + (d.also ? " Also on him: " + cap(d.also, 80) + "." : "")));
     var tier = el("p", "facts-tier");
     tier.style.setProperty("--accent", METAL[d.tier].accent);
@@ -1657,7 +1657,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
                  " (" + String(nx.conditionName || "").toLowerCase() + "), " + (nx.price | 0) + " Mirian.");
       lines.push("To get it: in the game, " + STUDIO_CARDS + " > Open the exchange, search for “" + cap(d.name, 48) + "” and buy a copy.");
     }
-    if (c.res.fromPixels) lines.push("Read from its picture: the file had lost its card data, and the copy hidden in the pixels still had it.");
+    if (c.res.fromPixels) lines.push("Read from its image: the file had lost its card data, and the copy hidden in the pixels still had it.");
     lines.forEach(function (t) { box.appendChild(el("p", "facts-line", t)); });
     // sowce:// (2026-11-09): the game's Card Exchange on this very card, while the game runs with SoW:CE
     // (framework/sowframework/proxy/sowce_boot_link.hpp). The id is checked here and again by the game.
@@ -1673,7 +1673,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     box.appendChild(el("h3", null, "What wearing it gives a captain"));
     var look = d.look ? R.parseLook(d.look) : null;
     if (!look) {
-      box.appendChild(el("p", "facts-line", d.look ? "Its look could not be read." : "A picture card: it carries no look, so there is nothing to wear."));
+      box.appendChild(el("p", "facts-line", d.look ? "Its look could not be read." : "An image card: it carries no look, so there is nothing to wear."));
     } else {
       box.appendChild(el("p", "facts-line facts-dim",
         "Each part is one of the ticks under Wear this look in the game. A part you leave unticked stays his own; a part you tick replaces his, and what the card doesn't have comes off."));
@@ -1928,12 +1928,12 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
  * their orcs"; uploads stay in the game, copies are bought in the game).
  *
  * It READS the Card Exchange (releases/CardExchange): the listing (GET /v1/cards: 30 a page, newest or most copied,
- * tier, finish, search), Orc of the Week (GET /v1/spotlight), each card's thumbnail and, on a click, its full picture,
+ * tier, finish, search), Orc of the Week (GET /v1/spotlight), each card's thumbnail and, on a click, its full image,
  * which goes into the page's own viewer (window.SoWCardsPage, cards_page.js) with what the exchange says of it. The
  * exchange answers this site's address only, for these reads only; it cannot be written from a web page.
  *
- * Budget: the exchange runs on a free plan (100,000 picture reads a day). Nothing is fetched before it is shown: one
- * page of thumbnails at a time, a full picture only on a click. Every string from the exchange goes in with
+ * Budget: the exchange runs on a free plan (100,000 image reads a day). Nothing is fetched before it is shown: one
+ * page of thumbnails at a time, a full image only on a click. Every string from the exchange goes in with
  * textContent; ids are checked before they go into a URL.
  */
 (function () {
@@ -1978,7 +1978,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
       throw new Error(why(r, body));
     }
     var b = await r.blob();
-    if (b.size > R.MAX_FILE) throw new Error("the picture is too large");
+    if (b.size > R.MAX_FILE) throw new Error("the image is too large");
     return b;
   }
   function clean(row) {   // only the fields the page shows, each a plain string or number
@@ -2014,7 +2014,7 @@ div.qa p{color:var(--dim);margin-top:6px;font-size:15px}
     (bucket || state.thumbs).push({ img: img, id: row.id });
     return b;
   }
-  // thumbnails: six at a time, each a blob URL (the page's policy allows pictures from blob: and this site only)
+  // thumbnails: six at a time, each a blob URL (the page's policy allows images from blob: and this site only)
   async function loadThumbs(list) {
     var queue = list.slice(), running = 0;
     await new Promise(function (done) {
