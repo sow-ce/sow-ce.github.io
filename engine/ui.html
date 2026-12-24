@@ -411,7 +411,7 @@ archive search order (see Archives and file formats) serves these copies:</p>
 stage (25,600 x 14,400 twips) and a single root frame, and run at 60 frames per second (30 for the
 minimap, the message boxes, <code>navmarkers.gfx</code> and <code>sp.gfx</code>). Fonts are imported from
 <code>interface\fonts\gfxfontlib.swf</code> (<code>$HydraHUD</code>); the message boxes import the component library, and the
-zone map imports <code>MM-LIB</code> from the minimap. No movie embeds a picture: all 231 images of the 18 base
+zone map imports <code>MM-LIB</code> from the minimap. No movie embeds a texture: all 231 images of the 18 base
 movies are Scaleform external images (<code>DefineExternalImage2</code>) named by their <code>.tex</code> path and resolved by
 the engine's texture system. Symbol names carry the movie's prefix: <code>LIB-</code> (component library), <code>SPH-</code>
 (HUD), <code>HIE-</code> (Army screen), <code>MAP-</code> (zone map), <code>UPG-</code> (upgrades), <code>MM-</code> (minimap), <code>WBID-</code>, <code>DBG-</code>
@@ -512,7 +512,7 @@ cannot be moved once constructed, and its destructor 0x1C68FC releases the node.
 </table>
 <p>The text setters share 0x710ADC(movie, value, text, html), which sets the member <code>htmlText</code> when the last argument
 is 1 and <code>text</code> when it is 0: vf103 passes 0, vf106 passes 1. When the string contains <code>{</code>, both first set the plain
-text <code>TestStr</code> and call vf108 to size the field's picture substitutions before setting the real text (see Text
+text <code>TestStr</code> and call vf108 to size the field's image substitutions before setting the real text (see Text
 below).</p>
 <p>Interface elements are found by name through <code>Interface/Elements</code> (0x32A774): an element record names
 its library symbol (<code>SymbolName</code>), an effect list and an <code>Interface/ElementAttribute</code> placement.</p>
@@ -551,7 +551,7 @@ database's own list.</p>
    - a <code>Profile/ActionAlias</code> record becomes its <code>FontColor</code> as a <code>&lt;font color&gt;</code> run (0xD06CF0), otherwise its gamepad
      or keyboard-and-mouse string, which is run through the pass again;
    - anything else is copied back unchanged.</li>
-<li><strong>Picture tokens</strong> left in the text are drawn by Scaleform's image substitution (below).</li>
+<li><strong>Image tokens</strong> left in the text are drawn by Scaleform's image substitution (below).</li>
 </ol>
 <p>A letter key has no text glyph (<code>KeyG</code> has <code>TextFieldGlyphReplacement</code> off and device code 71), so the game prints
 its string, <code>IDS_Key_G</code> = <code>{Color_Player}[G]&lt;/font&gt;</code>. The cyan bracketed key is the game's own style for a key in text.</p>
@@ -623,8 +623,8 @@ The table gives each alias's color and its uses in the shipped English strings:<
 </tr>
 </tbody>
 </table>
-<h3 id="pictures-in-text">Pictures in text</h3>
-<p>A picture inside a line of text is a Scaleform image substitution, set up per view.</p>
+<h3 id="images-in-text">Images in text</h3>
+<p>An image inside a line of text is a Scaleform image substitution, set up per view.</p>
 <ul>
 <li><strong>The glyph table.</strong> Each owned view's initialize method (vf1 0x18CB7DC) fills its movie wrapper's glyph table: first
   every <code>Profile/Inputs/PC/Buttons</code> record with <code>TextFieldGlyphReplacement</code> on (27 of 155: the gamepad buttons and the
@@ -639,8 +639,8 @@ The table gives each alias's color and its uses in the shipped English strings:<
   (<code>+0x38A8</code>). The wrapper's constructor 0x11BC268 publishes <code>_root.RegisterGlyphs</code> and <code>_GlyphData</code>. The engine has no
   call that removes an entry.</li>
 <li><strong>Sized to each field's font.</strong> Setting a text that contains a <code>{</code> (above) calls vf108 -&gt; 0x4697D0. Every
-  picture's height is the font's <code>getTextExtent("W").ascent</code> x 1.2, and its width is that height times the entry's
-  aspect; the function then calls <code>setImageSubstitutions(null)</code> and <code>setImageSubstitutions(_GlyphData)</code>. A wide picture
+  image's height is the font's <code>getTextExtent("W").ascent</code> x 1.2, and its width is that height times the entry's
+  aspect; the function then calls <code>setImageSubstitutions(null)</code> and <code>setImageSubstitutions(_GlyphData)</code>. A wide image
   therefore becomes a strip one text line high.</li>
 <li><strong>The tokens.</strong> <code>TokenText</code> is a wide string capped at 15 characters, braces included: <code>{BrokenCaptain}</code> fills it,
   which accounts for the shipped <code>{LegendarySkul}</code>. The record name need not match the token: <code>SocialCurrencyIcon</code> is
