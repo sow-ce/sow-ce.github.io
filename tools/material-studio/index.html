@@ -417,16 +417,17 @@ html.harvest{
   <h1>Material Studio</h1>
   <p class="tl-lead">Recolors and retextures Shadow of War while you play: walls, ground, gear, sky, and the color of fire and smoke.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 4.2 &middot; 23 December 2026 &middot; 1.2 MB &middot; Shadow of War 1.21 &middot; 4 downloads</p>
+  <p class="tl-meta">Version 5.3 &middot; 24 December 2026 &middot; 1.4 MB &middot; Shadow of War 1.21</p>
   <div class="tl-shots">
     <figure><a href="red_wall.jpg" target="_blank" rel="noopener"><img src="red_wall.jpg" alt="An orc palisade in a forest, its spiked metal plates and tusks turned bright red." loading="lazy" decoding="async"></a><figcaption>Metal plates turned red</figcaption></figure>
     <figure><a href="torch.jpg" target="_blank" rel="noopener"><img src="torch.jpg" alt="A torch at night burning with a purple flame, with bright cyan smoke rising into the branches above it." loading="lazy" decoding="async"></a><figcaption>A torch with a purple flame and cyan smoke</figcaption></figure>
-    <figure><a href="glowing_rim.jpg" target="_blank" rel="noopener"><img src="glowing_rim.jpg" alt="A torch next to an orc war machine in a rocky valley. The spiked metal plates have a bright green glow along their edges." loading="lazy" decoding="async"></a><figcaption>Metal plates with a glowing rim, made in the node editor</figcaption></figure>
+    <figure><a href="effects.jpg" target="_blank" rel="noopener"><img src="effects.jpg" alt="Fourteen small stone balls in the Material Studio window, each with another effect: snow, frost, rain, moss, sand, ghostly flames, glowing lines, lightning and more, with their names below." loading="lazy" decoding="async"></a><figcaption>Some of the 48 ready-made effects, on the stone of a tower</figcaption></figure>
   </div>
   <div class="tl-text">
     <p>This is a mod tool that changes the materials of Shadow of War while the game runs. Click on something in the game, pick a new color or texture for it, and it changes in front of you. All 10,229 materials in the game are listed, and a 3D view shows the one you picked.</p>
-    <p>Includes node editing. The node editor builds effects out of boxes and wires. Ten ready-made ones, such as Snow on top, Gold veins and Ghost light, come with their own colors and sliders, so the boxes can be left alone.</p>
+    <p>48 ready-made effects, such as Snowfall, Lava, Ithildin, Mithril and Ghost light, are shown at once on the material you picked. Rest the mouse on one and the thing in the game wears it. The node editor builds new ones out of boxes and wires.</p>
     <p>It also recolors fire. Flames, smoke, embers and the light they give off each take a color of their own, on torches, campfires, burning ground and burning orcs.</p>
+    <p>A mod project keeps the materials, textures and history of one mod in a folder. Its textures can be painted on in any program while the game shows them. Build turns it into one file to share.</p>
     <p>It runs as a separate program next to the game. Nothing is installed and no game files are changed. Your changes are remembered and go in again the next time you start it.</p>
   </div>
   <figure class="tl-window tl-window-wide"><a href="node_editor.jpg" target="_blank" rel="noopener"><img src="node_editor.jpg" alt="The Material Studio window over the running game, with the node editor open and its list of ready-made effects. In the game behind it, rocks and metal plates have a bright green glow along their edges." loading="lazy" decoding="async"></a><figcaption>Includes node editing: the Ghost light effect on rocks and metal plates in the running game.</figcaption></figure>
@@ -437,8 +438,8 @@ html.harvest{
       <li>Save your game before using it.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games or Monolith Productions.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-material-studio-v4.2/SOWCE_MaterialStudio_v4.2.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Material Studio 4.2</span></a>
-    <p class="tl-file">SOWCE_MaterialStudio_v4.2.zip &middot; 1.2 MB<br>SHA-256 08661d01f78397ec1c5c3843fe7697054566c1db5eec7252b8031d7d5f8e77a5</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-material-studio-v5.3/SOWCE_MaterialStudio_v5.3.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Material Studio 5.3</span></a>
+    <p class="tl-file">SOWCE_MaterialStudio_v5.3.zip &middot; 1.4 MB<br>SHA-256 7a8d603090747a175e8a96dd1083a8c269c931ae10b0a14f0468426fd4ba3105</p>
     <p class="tl-terms">The <a href="../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -446,26 +447,32 @@ html.harvest{
     <li>Unzip the folder anywhere.</li>
     <li>Set the game to borderless or windowed mode and load your save.</li>
     <li>Run SOWCE_MaterialStudio.exe. The first start reads the game&#x27;s files for about a minute, and you can work in the meantime.</li>
-    <li>Open &quot;All materials&quot; and press &quot;Click on it in the game&quot;. Keep the camera still for about three seconds, then click what you want to change.</li>
+    <li>Open &quot;All materials&quot; and press &quot;Click on it in the game&quot;. Keep the camera still for about three seconds while time stops in the game, then click what you want to change.</li>
     <li>Change a color, or press &quot;Change&quot; next to a texture and choose one color, a texture from the game or an image of your own.</li>
-    <li>For an effect, open &quot;Node editor&quot;, press &quot;Ready-made&quot; and pick one. Its colors and sliders are on the left.</li>
+    <li>For an effect, press &quot;Ready-made effects&quot; and click one. Its colors and sliders are on the left.</li>
     <li>For fire, open &quot;Fire colors&quot; and click one of the looks.</li>
+    <li>To make a mod, open &quot;Mod project&quot;, type a name and press &quot;Make it&quot;. Change materials as before, then press &quot;Build&quot;.</li>
     <li>&quot;Undo all here&quot; gives a material its own look back. The My changes switch turns everything off and on.</li>
   </ol>
   <h2 id="know">Good to know</h2>
   <ul class="tl-points">
-    <li>Tested in the game with the Steam copy: fire and smoke colors, clicking on walls and buildings, changing their color, undo, and the effects Pearl, Ghost light and Cartoon. Everything else, such as finishes, the other effects and &quot;Save as a mod&quot;, has only been tested outside the game so far.</li>
+    <li>Tested in the game with the Steam copy: fire and smoke colors, clicking on walls, buildings, plants, props and sunlit stone, changing their color, undo, making a mod project, and the effects Snow on top, Pearl, Ghost light and Cartoon. Everything else, such as clicking on creatures, stopping time for a click, finishes, the other effects and built mods, has only been tested outside the game so far.</li>
     <li>The GOG and Microsoft Store copies draw materials the same way, but the program has not been tried with them.</li>
     <li>A change shows on everything made of that material, not only on the thing you clicked.</li>
     <li>Only you see the changes, and they are not part of your save. They stay in the game while the program is open.</li>
-    <li>The game keeps running while you use the program, so enemies can hit Talion. Pick a quiet place, or switch that off at the bottom of the window.</li>
+    <li>The game keeps running while you use the program, so enemies can hit Talion. Pick a quiet place, or switch that off at the bottom of the window. Time only stops for the few seconds a click takes to read the screen.</li>
     <li>Finishes such as Matte, Chrome and Gold, and the effects made in the node editor, add something new to the game&#x27;s shaders. Save your game before you try one for the first time.</li>
-    <li>&quot;Save look&quot; writes all your changes into one small file that anyone with the program can open. &quot;Save as a mod&quot; makes a file for the Mods tab of SoW:CE, for players without the program.</li>
+    <li>&quot;Save look&quot; writes all your changes into one small file that anyone with the program can open. &quot;Save as a mod&quot; and &quot;Build&quot; make a file for the Mods tab of SoW:CE, for players without the program. Fire colors can&#x27;t be part of a mod.</li>
     <li>Finding a material by its color and testing its settings make the screen flash. The program says so where that happens.</li>
     <li>Windows Defender or another antivirus may warn about it, stop it or remove it. The program isn&#x27;t code-signed, and it writes into the running game&#x27;s memory, which is what they watch for.</li>
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 5.3 &middot; 24 December 2026</h3>
+    <h4>Added</h4>
+    <ul><li>Ready-made effects: 48 instead of ten, all shown at once and moving. The one under the mouse shows in the game.</li><li>Mod projects: a folder for each mod with its materials, textures and history, checked and built into one file.</li><li>Time stands still in the game while a click reads the screen, so animals and orcs that walk around can be picked.</li><li>&quot;Keep the holes&quot;: leaves, hair and torn cloth keep their shape with a new color or texture.</li><li>&quot;Smooth&quot; for normal maps.</li></ul>
+    <h4>Fixed</h4>
+    <ul><li>Things in bright sun could not be clicked.</li><li>Leaves, grass and hair could not be clicked.</li><li>&quot;Water or sky&quot; opened the wrong material or none.</li><li>An effect or a finish could stay invisible on a second material with the same shader, or take the place of the first one.</li></ul>
     <h3>Version 4.2 &middot; 23 December 2026</h3>
     <h4>Added</h4>
     <ul><li>First public version.</li></ul>
