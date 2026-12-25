@@ -417,7 +417,7 @@ html.harvest{
   <h1>Material Studio</h1>
   <p class="tl-lead">Recolors and retextures Shadow of War while you play: walls, ground, gear, sky, and the color of fire and smoke.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 5.3 &middot; 24 December 2026 &middot; 1.4 MB &middot; Shadow of War 1.21</p>
+  <p class="tl-meta">Version 5.6 &middot; 25 December 2026 &middot; 1.5 MB &middot; Shadow of War 1.21</p>
   <div class="tl-shots">
     <figure><a href="red_wall.jpg" target="_blank" rel="noopener"><img src="red_wall.jpg" alt="An orc palisade in a forest, its spiked metal plates and tusks turned bright red." loading="lazy" decoding="async"></a><figcaption>Metal plates turned red</figcaption></figure>
     <figure><a href="torch.jpg" target="_blank" rel="noopener"><img src="torch.jpg" alt="A torch at night burning with a purple flame, with bright cyan smoke rising into the branches above it." loading="lazy" decoding="async"></a><figcaption>A torch with a purple flame and cyan smoke</figcaption></figure>
@@ -438,8 +438,8 @@ html.harvest{
       <li>Save your game before using it.</li>
       <li>It isn&#x27;t made by or affiliated with Warner Bros. Games or Monolith Productions.</li>
     </ul>
-    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-material-studio-v5.3/SOWCE_MaterialStudio_v5.3.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Material Studio 5.3</span></a>
-    <p class="tl-file">SOWCE_MaterialStudio_v5.3.zip &middot; 1.4 MB<br>SHA-256 7a8d603090747a175e8a96dd1083a8c269c931ae10b0a14f0468426fd4ba3105</p>
+    <a class="btn btn-primary btn-lg" href="https://github.com/sow-ce/sow-ce.github.io/releases/download/tool-material-studio-v5.6/SOWCE_MaterialStudio_v5.6.zip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Material Studio 5.6</span></a>
+    <p class="tl-file">SOWCE_MaterialStudio_v5.6.zip &middot; 1.5 MB<br>SHA-256 4c1bba3d1d5a894b480f8b341ba92f7f8fd51f72fae200297d8c9d15b856c800</p>
     <p class="tl-terms">The <a href="../../download/#terms">terms of use</a> on the download page apply to this too.</p>
   </section>
   <h2 id="use">How to use it</h2>
@@ -448,6 +448,7 @@ html.harvest{
     <li>Set the game to borderless or windowed mode and load your save.</li>
     <li>Run SOWCE_MaterialStudio.exe. The first start reads the game&#x27;s files for about a minute, and you can work in the meantime.</li>
     <li>Open &quot;All materials&quot; and press &quot;Click on it in the game&quot;. Keep the camera still for about three seconds while time stops in the game, then click what you want to change.</li>
+    <li>For fire, smoke, sparks, magic and arrows of light, press &quot;Light or magic&quot; instead. It takes about six seconds. For water and the sky, press &quot;Water or sky&quot;.</li>
     <li>Change a color, or press &quot;Change&quot; next to a texture and choose one color, a texture from the game or an image of your own.</li>
     <li>For an effect, press &quot;Ready-made effects&quot; and click one. Its colors and sliders are on the left.</li>
     <li>For fire, open &quot;Fire colors&quot; and click one of the looks.</li>
@@ -456,9 +457,10 @@ html.harvest{
   </ol>
   <h2 id="know">Good to know</h2>
   <ul class="tl-points">
-    <li>Tested in the game with the Steam copy: fire and smoke colors, clicking on walls, buildings, plants, props and sunlit stone, changing their color, undo, making a mod project, and the effects Snow on top, Pearl, Ghost light and Cartoon. Everything else, such as clicking on creatures, stopping time for a click, finishes, the other effects and built mods, has only been tested outside the game so far.</li>
+    <li>Tested in the game with the Steam copy: fire and smoke colors, clicking on walls, buildings, plants, props, sunlit stone, smoke, arrows of light and an animal while time stands still, changing their color up close and from afar, undo, making a mod project, and the effects Snow on top, Pearl, Ghost light, Cartoon and Wraith fire. Everything else, such as finishes, water and sky, the other effects and built mods, has only been tested outside the game so far.</li>
     <li>The GOG and Microsoft Store copies draw materials the same way, but the program has not been tried with them.</li>
     <li>A change shows on everything made of that material, not only on the thing you clicked.</li>
+    <li>Most creatures, orcs and weapons have one material for up close and a simpler one for farther away. A change goes onto both, and a switch keeps it to one of them.</li>
     <li>Only you see the changes, and they are not part of your save. They stay in the game while the program is open.</li>
     <li>The game keeps running while you use the program, so enemies can hit Talion. Pick a quiet place, or switch that off at the bottom of the window. Time only stops for the few seconds a click takes to read the screen.</li>
     <li>Finishes such as Matte, Chrome and Gold, and the effects made in the node editor, add something new to the game&#x27;s shaders. Save your game before you try one for the first time.</li>
@@ -468,6 +470,11 @@ html.harvest{
   </ul>
   <h2 id="new">What's new</h2>
   <div class="tl-ver">
+    <h3>Version 5.6 &middot; 25 December 2026</h3>
+    <h4>Added</h4>
+    <ul><li>&quot;Light or magic&quot;: click on arrows of light, fire, smoke, sparks, glows and spells.</li><li>&quot;Only near&quot; and &quot;Only far&quot; keep a change to how a thing looks up close, or from farther away.</li></ul>
+    <h4>Fixed</h4>
+    <ul><li>A change on an animal, an orc or a weapon went away when you walked up to it or away from it. It now goes onto both materials the game uses for near and far.</li></ul>
     <h3>Version 5.3 &middot; 24 December 2026</h3>
     <h4>Added</h4>
     <ul><li>Ready-made effects: 48 instead of ten, all shown at once and moving. The one under the mouse shows in the game.</li><li>Mod projects: a folder for each mod with its materials, textures and history, checked and built into one file.</li><li>Time stands still in the game while a click reads the screen, so animals and orcs that walk around can be picked.</li><li>&quot;Keep the holes&quot;: leaves, hair and torn cloth keep their shape with a new color or texture.</li><li>&quot;Smooth&quot; for normal maps.</li></ul>
