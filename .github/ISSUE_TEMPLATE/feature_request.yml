@@ -34,7 +34,7 @@ body:
     id: usecase
     attributes:
       label: How would you use it in game? (optional)
-      description: Any extra context, examples, or how you picture it working in the menu.
+      description: Any extra context, examples, or how you imagine it working in the menu.
   - type: dropdown
     id: platform
     attributes:
