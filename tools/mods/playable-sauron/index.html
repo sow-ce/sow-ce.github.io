@@ -229,6 +229,9 @@ section[id]{scroll-margin-top:72px}
 .cl-brief{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .cl-brief li{padding:14px 18px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;color:var(--dim);font-size:15px}
 .cl-brief b{color:var(--text);font-weight:600}
+.cl-shot{margin:18px 0 0}.cl-shot:empty{display:none}
+.cl-shot img{display:block;width:100%;height:auto;border:1px solid var(--edge);border-radius:8px}
+.cl-shot figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--dim)}
 .cl-actions{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .cl-sec{padding:18px 0 6px;border-top:1px solid var(--edge)}
 .cl-sec:first-child{border-top:0}
@@ -417,7 +420,7 @@ html.harvest{
   <h1>Playable Sauron (Demo)</h1>
   <p class="tl-lead">Play as Sauron in Shadow of War, with his war form, his fair form and a black hole that tears up the landscape.</p>
   <ul class="tl-works" aria-label="Works with"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg>Steam</li></ul>
-  <p class="tl-meta">Version 2026.12.29.1840 &middot; 29 December 2026 &middot; 136.9 MB &middot; Shadow of War 1.21</p>
+  <p class="tl-meta">Version 2026.12.29.1840 &middot; 29 December 2026 &middot; 136.9 MB &middot; Shadow of War 1.21 &middot; 5 downloads</p>
   <div class="tl-shots" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
     <figure><a href="war_form.jpg" target="_blank" rel="noopener"><img src="war_form.jpg" alt="Sauron in black spiked armor and a crowned helmet, holding a long flanged mace in front of him in an orc camp." loading="lazy" decoding="async"></a><figcaption>War form</figcaption></figure>
     <figure><a href="ground_smash.jpg" target="_blank" rel="noopener"><img src="ground_smash.jpg" alt="Sauron with his mace lowered and one fist raised, with fire behind him and stones flying up." loading="lazy" decoding="async"></a><figcaption>The ground smash</figcaption></figure>
@@ -445,6 +448,7 @@ html.harvest{
   <ol class="tl-steps">
     <li>Make a copy of your save. On Steam it&#x27;s in Steam\userdata\&lt;number&gt;\356190\remote.</li>
     <li>Install SoW:CE from the <a href="https://sow-ce.github.io/download/" target="_blank" rel="noopener">main download</a> of this site and start the game with it, in borderless or windowed mode.</li>
+    <li>If you&#x27;ve switched on other mods in SoW:CE, press Turn Off My Mods on the Dashboard first. It turns them off in one click. The button came with the update of 29 December 2026.</li>
     <li>Drag the zip onto the game window without unzipping it. Then open the Mods tab and switch Playable Sauron on.</li>
     <li>Load your save as Talion, in one of his own outfits. The first time, the mod prepares Sauron&#x27;s animations from your game files. The bar at the top of the screen shows how far it is.</li>
     <li>When the bar says SAURON IS READY TO ARRIVE, quit to the main menu and press Continue. That load brings you in as Sauron.</li>
